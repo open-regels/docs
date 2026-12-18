@@ -39,6 +39,7 @@ nav = [
       { "Pages and settings" = "pa/reference/configuration.md" },
       { "Dutch terms" = "pa/reference/glossary.md" },
     ] },
+    { "Feedback on PA" = "pa/feedback.md" },
   ] },
   { "Cross-cutting" = [
     { "Contributing to this site" = [
