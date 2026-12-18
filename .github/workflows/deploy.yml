@@ -1,0 +1,77 @@
+name: Deploy
+
+# Publishes main on docs.open-regels.nl, and gives a pull request into main a preview on
+# Azure's generated address. acc is not deployed. This is not a required check.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# One deployment at a time per branch or pull request, and the newest one wins. A closing
+# pull request waits for its preview to finish, so that there is something to remove.
+concurrency:
+  # By number, not by ref: once a pull request is merged, github.ref is the branch it went
+  # into, and closing its preview would compete with the deployment of main.
+  group: deploy-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event.action != 'closed' }}
+
+jobs:
+  deploy:
+    name: Build and deploy
+    # A pull request from a fork has no access to the deployment token.
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write # the comment with the preview address
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.3'
+      - name: Install dependencies
+        run: python -m pip install --require-hashes -r requirements.txt
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      # Built here, from the packages installed above, so requirements.txt decides what ships.
+      - name: Build
+        run: python scripts/build.py
+      - name: Deploy
+        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: 'upload'
+          # With skip_app_build, app_location is the built output itself.
+          app_location: '/site'
+          output_location: ''
+          skip_app_build: true
+
+  close:
+    name: Close preview
+    if: >-
+      github.event_name == 'pull_request' && github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Close preview
+        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: 'close'
