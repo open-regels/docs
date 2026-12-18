@@ -8,13 +8,15 @@ something.
 - [Two languages](languages.md): where the English and Dutch pages live, and the check that
   keeps them together.
 - [The version record](versions.md): how a page shows which release it describes.
+- [Checks and dependencies](checks.md): what the pipeline checks, and how to add or update a
+  package.
 - [Built with Zensical](zensical.md): what we learned about the site generator.
 
 ## How a change reaches the site
 
 1. Make a branch from `acc`.
 2. Change the page in both languages, and [build the site](building.md) to check it.
-3. Open a pull request into `acc`. The checks `build` and `audit` run on it.
+3. Open a pull request into `acc`. [Four checks](checks.md) have to pass.
 4. A pull request from `acc` into `main` publishes the change. It gets its own preview
    address, so the result can be checked before it is merged.
 

@@ -2,7 +2,7 @@
 # docs/data/versions.json to it. Keep it in step with zensical.en.toml.
 
 [project]
-site_name = "Open Regels documentatie"
+site_name = "Documentatie Open Regels"
 site_description = "Documentatie van de applicaties van open-regels"
 site_url = "https://docs.open-regels.nl/nl/"
 copyright = "EUPL 1.2"
@@ -17,6 +17,7 @@ nav = [
       { "De site bouwen" = "contributing/building.md" },
       { "Twee talen" = "contributing/languages.md" },
       { "Het versieoverzicht" = "contributing/versions.md" },
+      { "Controles en afhankelijkheden" = "contributing/checks.md" },
       { "Gebouwd met Zensical" = "contributing/zensical.md" },
     ] },
   ] },

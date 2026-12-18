@@ -8,6 +8,8 @@ verbeteren? Dan leest u hier hoe het werkt.
 - [Twee talen](languages.md): waar de Nederlandse en Engelse pagina's staan, en de controle
   die ze bij elkaar houdt.
 - [Het versieoverzicht](versions.md): hoe een pagina laat zien welke release ze beschrijft.
+- [Controles en afhankelijkheden](checks.md): wat de pipeline controleert en hoe u een pakket
+  toevoegt of bijwerkt.
 - [Gebouwd met Zensical](zensical.md): wat we over de sitegenerator hebben geleerd.
 
 ## Hoe een wijziging op de site komt
@@ -15,7 +17,7 @@ verbeteren? Dan leest u hier hoe het werkt.
 1. Maak een branch vanaf `acc`.
 2. Pas de pagina in beide talen aan en [bouw de site](building.md) om het resultaat te
    controleren.
-3. Open een pull request naar `acc`. Daarop draaien de controles `build` en `audit`.
+3. Open een pull request naar `acc`. [Vier controles](checks.md) moeten slagen.
 4. Een pull request van `acc` naar `main` publiceert de wijziging. Zo'n pull request krijgt
    een eigen voorbeeldadres, zodat u het resultaat vooraf kunt bekijken.
 

@@ -41,3 +41,28 @@ jobs:
         # Pinned by hand, because Renovate does not manage an inline npx argument.
         # No filename: passing one switches the validator to global config rules.
         run: npx --yes --ignore-scripts --package renovate@44.50.3 renovate-config-validator --strict
+      - name: Pins match SECURITY-PIPELINE.md and GitHub
+        if: always()
+        # Every action's hash is resolved against GitHub, and against the register.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/check-supply-chain.mjs
+      - name: Set up Python
+        if: always()
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.3'
+      - name: Requirements match pyproject.toml
+        if: always()
+        # Compiles again with the same options, then fails on any difference: a file
+        # edited by hand, or not compiled after a change, is caught.
+        run: |
+          python -m pip install pip-tools==7.6.2
+          sh ./compile-requirements.sh
+          git diff --exit-code -- requirements.txt requirements-dev.txt
+      - name: Every requirement is hashed
+        if: always()
+        # Installs nothing. pip refuses any entry without a hash.
+        run: |
+          python -m pip install --dry-run --ignore-installed --require-hashes --no-deps -r requirements.txt
+          python -m pip install --dry-run --ignore-installed --require-hashes --no-deps -r requirements-dev.txt

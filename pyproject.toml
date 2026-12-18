@@ -1,0 +1,16 @@
+# The direct dependencies of the site. requirements.txt and requirements-dev.txt are
+# compiled from this file, with a hash for every package: see compile-requirements.sh.
+# Nothing here is packaged or published.
+[project]
+name = "open-regels-docs"
+version = "0"
+description = "The documentation site docs.open-regels.nl"
+requires-python = ">=3.14"
+dependencies = ["zensical==0.1.5"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+# No packages: without this, setuptools guesses from the directory names and stops.
+py-modules = []

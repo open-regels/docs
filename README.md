@@ -55,12 +55,20 @@ build empties `site/`, the Dutch pages included.
 | `zensical.en.toml`, `zensical.nl.toml` | One configuration per language                                    |
 | `overrides/`                           | Theme overrides shared by both languages                          |
 | `scripts/`                             | The preview, the build, the parity check and the version record   |
+| `pyproject.toml`, `requirements*.txt` | The dependencies, and the pins compiled from them              |
 | `docs/superpowers/`                    | The [design](docs/superpowers/specs/2026-12-10-docs-site-design.md) and plans; not published |
 
 ## Contributing
 
 Work goes from a feature branch to `acc` and from `acc` to `main`, through pull requests
 only. `main` is published. Add or change a page in both languages in the same pull request.
+
+What the pipeline checks, and how packages are pinned and assessed, is in
+[SECURITY-PIPELINE.md](SECURITY-PIPELINE.md). To run the quick checks before every push:
+
+```bash
+git config core.hooksPath .githooks
+```
 
 ## Licence
 

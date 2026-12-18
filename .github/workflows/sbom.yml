@@ -1,0 +1,51 @@
+name: SBOM
+
+# The bill of materials of what is published: every push to main publishes the site, so
+# every push gets a document with the packages that built it, in CycloneDX. GitHub keeps
+# the artifact 90 days. After that, requirements.txt at the same commit holds the same
+# packages and hashes, and the two commands below make the document again. The site has no
+# release numbers, so there is no copy per release in the repository, as pa and lvg have.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  # So that a change to this workflow runs on its own pull request first.
+  pull_request:
+    paths:
+      - '.github/workflows/sbom.yml'
+      - 'requirements.txt'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  sbom:
+    name: sbom
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.3'
+      - name: Generate the SBOM
+        # Reads requirements.txt; nothing of the site is installed.
+        run: |
+          python -m pip install cyclonedx-bom==8.0.1
+          cyclonedx-py requirements requirements.txt --pyproject pyproject.toml \
+            --sv 1.6 --output-reproducible --of JSON -o sbom.cdx.json
+      - name: Upload the SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom-${{ github.sha }}
+          path: sbom.cdx.json
+          retention-days: 90
+          if-no-files-found: error

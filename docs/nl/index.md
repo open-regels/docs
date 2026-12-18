@@ -2,7 +2,7 @@
 doc_status: true
 ---
 
-# Open Regels documentatie
+# Documentatie Open Regels
 
 Op deze site staat de documentatie van de applicaties van
 [`open-regels`](https://github.com/open-regels) op GitHub: wat ze doen, hoe u ze gebruikt en

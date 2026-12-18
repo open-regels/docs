@@ -1,0 +1,196 @@
+name: Requirements review
+
+# What a pull request changes in the requirements (scripts/requirements_review.py), and
+# the dependency gate on the same change (scripts/dependency_gate.py): a new direct
+# dependency needs an entry in dependency-register.json that holds against the evidence
+# from PyPI and GitHub, and every pin the change adds or moves must be at least 14 days
+# old. The same job as in open-regels/cprmv, and what `lockfile-review` is in pa and lvg.
+#
+# Deliberately no branches or paths filter on pull_request: `requirements-review` is a
+# required check and must always report. The job decides itself whether anything relevant
+# changed. The script tests and the shape of the register are checked every time. On a
+# push there is nothing to compare, so the gate step writes a note and succeeds.
+#
+# Two jobs, for the trust boundary: the first runs code from the pull request with a
+# read-only token; the second holds the write token and runs no repository code.
+on:
+  pull_request:
+  push:
+    branches:
+      - acc
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  requirements-review:
+    # Required checks match by name. Renaming this job means updating the rulesets.
+    name: requirements-review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # The gate asks whether the issue an override or a follow-up cites is still
+      # open, and, for a pull request by Renovate, who put the `security` label on
+      # it: both through the issues API, which answers for pull requests too.
+      issues: read # register issues and Renovate labels, read-only
+      pull-requests: read # the issues endpoints for a pull request number
+    outputs:
+      changed: ${{ steps.gate.outputs.changed }}
+      report: ${{ steps.gate.outputs.report }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The whole history, so the merge ref's parents (and the BASE_SHA fallback)
+          # are there to diff against and to export the base files from.
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.3'
+      - name: Test the review and gate scripts
+        # Tested where they run. The scripts themselves need the standard library only.
+        run: |
+          python -m pip install --require-hashes -r requirements-dev.txt
+          python -m pytest scripts/test
+      - name: Check the register
+        # Before the comparison step, which skips a pull request that changes none
+        # of the files: a malformed register must fail the check even then, or it
+        # would sit broken until the next requirements change.
+        run: python scripts/dependency_gate.py --check-register
+      - name: Compare the requirements with the base
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          # Values reach the scripts through the environment only, never interpolated
+          # into the shell. The token is read-only (see the job's permissions). The
+          # author and number let the gate ask the API whether renovate[bot] labelled
+          # this pull request `security`; the payload's labels are not used, because
+          # they are stale on the run that matters. The author decides the Renovate
+          # cooldown route (owner's decision (b)) and comes from the event, never from
+          # anything a person can set on the pull request.
+          # GITHUB_REPOSITORY, which the gate also reads, is the runner's own default
+          # variable; a workflow cannot override it, so it is not restated here.
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "$EVENT_NAME" != pull_request ]; then
+            echo "No pull request ($EVENT_NAME): the gate judges pull requests only."
+            echo "No pull request (\`$EVENT_NAME\`): the requirements review and the gate judge pull requests only." >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # The base is the merge ref's first parent, HEAD^1: the base branch as
+          # GitHub merged this pull request onto it. BASE_SHA is the base when the
+          # event fired; on a re-run after the base has moved, diffing against it
+          # would count pin changes that came in on the base as this pull request's.
+          # BASE_SHA stays as the fallback for a HEAD with a single parent (a
+          # checkout of the head commit itself, not of the merge ref).
+          if git rev-parse --verify --quiet 'HEAD^2' > /dev/null; then
+            base_rev=$(git rev-parse 'HEAD^1')
+          else
+            base_rev=$BASE_SHA
+          fi
+          echo "Comparing with $base_rev."
+          files="pyproject.toml requirements.txt requirements-dev.txt dependency-register.json"
+          changed=false
+          for f in $files; do
+            if ! git diff --quiet "$base_rev" HEAD -- "$f"; then
+              echo "$f differs from the base."
+              changed=true
+            fi
+          done
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          if [ "$changed" = false ]; then
+            echo "None of $files changed: nothing for the gate to judge."
+            echo "None of $files changed: nothing for the requirements review or the gate to judge." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          t="$RUNNER_TEMP/requirements-review"
+          base="$t/base"
+          mkdir -p "$base"
+          # The base copies. Without a register, the base has an empty one. Any other
+          # file the base does not have is left empty, so that everything in the pull
+          # request's copy counts as new and is judged.
+          for f in $files; do
+            if git cat-file -e "$base_rev:$f" 2> /dev/null; then
+              git show "$base_rev:$f" > "$base/$f"
+            elif [ "$f" != dependency-register.json ]; then
+              : > "$base/$f"
+            fi
+          done
+          review_status=0
+          python scripts/requirements_review.py "$base" . --out "$t/review.md" || review_status=$?
+          if [ ! -f "$t/review.md" ]; then
+            # No report means the review did not run, whatever its status said.
+            review_status=2
+            printf '#### Requirements diff\n\n**✗ The requirements review could not run** — the check fails. See the job log.\n' > "$t/review.md"
+          fi
+          gate_status=0
+          python scripts/dependency_gate.py "$base" . --out "$t/gate.md" || gate_status=$?
+          if [ ! -f "$t/gate.md" ]; then
+            gate_status=2
+            printf '#### Dependency gate\n\n**✗ The dependency gate could not run** — the check fails. See the job log.\n' > "$t/gate.md"
+          fi
+          # One comment: the marker once, a verdict per part that a cut never reaches,
+          # the gate's section first. --combine exits with the worst status of the
+          # parts and writes both files on failure too, saying why.
+          combine_status=0
+          python scripts/dependency_gate.py --combine "$t/gate.md" "$gate_status" "$t/review.md" "$review_status" \
+            --out "$t/comment.md" --summary "$t/summary.md" || combine_status=$?
+          worst=$combine_status
+          for s in "$review_status" "$gate_status"; do
+            if [ "$s" -gt "$worst" ]; then worst=$s; fi
+          done
+          if [ ! -s "$t/comment.md" ]; then
+            worst=2
+            printf '<!-- requirements-review -->\n### Requirements review\n\n- ✗ Comment: could not run — the check fails. See the job log.\n' > "$t/comment.md"
+            cp "$t/comment.md" "$t/summary.md"
+          fi
+          cat "$t/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          # A delimiter per run, so no report content can end the value early.
+          delim="EOF_$(openssl rand -hex 16)"
+          { echo "report<<$delim"; cat "$t/comment.md"; echo; echo "$delim"; } >> "$GITHUB_OUTPUT"
+          # Anything above 2 is a crash, reported as 2.
+          if [ "$worst" -gt 2 ]; then worst=2; fi
+          exit "$worst"
+
+  requirements-review-comment:
+    name: requirements-review-comment
+    needs: requirements-review
+    # !cancelled(), not always(): a red check still gets the comment that says why,
+    # but a run superseded by a newer push does not overwrite the newer report with
+    # its own. A report must exist: an empty body would fail the job and leave the
+    # previous comment standing. Same-repository branches only: a fork's token is
+    # read-only, and its summary suffices.
+    if: >-
+      !cancelled() && github.event_name == 'pull_request' &&
+      needs.requirements-review.outputs.changed == 'true' &&
+      needs.requirements-review.outputs.report != '' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pull-requests: write # to post or update the one comment
+    steps:
+      - name: Post or update the requirements review comment
+        # No checkout: this job runs no repository code. The report arrives through
+        # env, never ${{ }} inside the script (template injection).
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          REPORT: ${{ needs.requirements-review.outputs.report }}
+        run: |
+          marker='<!-- requirements-review -->'
+          id=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" | head -n1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$REPO/issues/comments/$id" -f body="$REPORT" > /dev/null
+          else
+            gh api --method POST "repos/$REPO/issues/$PR/comments" -f body="$REPORT" > /dev/null
+          fi

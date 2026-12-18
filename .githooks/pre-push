@@ -1,0 +1,15 @@
+#!/bin/sh
+# The quick part of what the pipeline checks, before a push. Switch it on once per clone:
+#   git config core.hooksPath .githooks
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+for python in venv/Scripts/python.exe venv/bin/python .venv/Scripts/python.exe .venv/bin/python python; do
+  if command -v "$python" > /dev/null 2>&1; then break; fi
+done
+"$python" scripts/dependency_gate.py --check-register
+"$python" -m unittest discover -s tests
+if command -v node > /dev/null 2>&1; then
+  node scripts/check-supply-chain.mjs --offline
+else
+  echo "pre-push: no Node.js, so the pins are checked by the pipeline only." >&2
+fi
