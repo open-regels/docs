@@ -39,6 +39,7 @@ nav = [
       { "Pagina's en instellingen" = "pa/reference/configuration.md" },
       { "Begrippen" = "pa/reference/glossary.md" },
     ] },
+    { "Feedback op PA" = "pa/feedback.md" },
   ] },
   { "Overkoepelend" = [
     { "Bijdragen aan deze site" = [
