@@ -179,7 +179,8 @@ class SiteWithAnApp(unittest.TestCase):
             line = page[page.index("or-app-meta") :].split("</p>")[0]
             for text in (
                 "🧾", "PA", "2026.12.0", "or-badge--acc", "ACC", "abcdef0", "#17",
-                'href="https://github.com/open-regels/pa/actions/runs/1"',
+                'href="https://github.com/open-regels/pa/actions/runs/1" target="_blank" '
+                'rel="noopener"',
             ):
                 self.assertIn(text, line)
 
