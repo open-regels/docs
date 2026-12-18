@@ -4,8 +4,14 @@
   {% if page and page.meta and page.meta.app %}
     {% include "partials/app-meta.html" %}
   {% endif %}
-  {{ super() }}
   {% if page and page.meta and page.meta.doc_status %}
+    {# The status table goes between the introduction and the first section. #}
+    {% set body %}{{ super() }}{% endset %}
+    {% set parts = body | split("<h2", 1) | list %}
+    {{ parts[0] | safe }}
     {% include "partials/doc-status.html" %}
+    {% if parts | length > 1 %}{{ ("<h2" ~ parts[1]) | safe }}{% endif %}
+  {% else %}
+    {{ super() }}
   {% endif %}
 {% endblock %}
