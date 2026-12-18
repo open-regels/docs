@@ -2,10 +2,13 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "minimumReleaseAge": "14 days",
+  "constraints": {
+    "pipTools": "==7.6.2"
+  },
   "prConcurrentLimit": 2,
   "internalChecksFilter": "strict",
   "pip-compile": {
-    "managerFilePatterns": ["/(^|/)requirements\\.txt$/"]
+    "managerFilePatterns": ["/(^|/)requirements(-dev)?\\.txt$/"]
   },
   "vulnerabilityAlerts": {
     "minimumReleaseAge": null,
@@ -36,6 +39,17 @@
       "matchDepNames": ["python"],
       "matchUpdateTypes": ["minor"],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Do not take the first release of a new major (ICTU recommendation 7): X.0.0 is never offered, X.0.1 is the earliest. Majors wait for approval as well, by the rule above. minimumReleaseAge repeats the top-level value, because Semgrep flags a rule without it.",
+      "matchDatasources": ["pypi"],
+      "allowedVersions": "!/^\\d+\\.0\\.0$/",
+      "minimumReleaseAge": "14 days"
+    },
+    {
+      "description": "Lock-file maintenance moves the transitive packages, so it goes first within the pull request limit.",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "prPriority": 10
     }
   ],
   "lockFileMaintenance": {

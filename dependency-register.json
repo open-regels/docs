@@ -1,0 +1,84 @@
+{
+  "$comment": "One assessment per direct dependency per group of pyproject.toml (runtime, dev), against the six criteria in linked-data-explorer's docs/dependency-criteria.md. The manifest field holds the group. scripts/dependency_gate.py fails a pull request that adds a direct dependency without an entry here, or with an entry that the evidence from PyPI and GitHub contradicts.",
+  "dependencies": [
+    {
+      "name": "zensical",
+      "manifest": "runtime",
+      "added": {
+        "date": "2026-12-18",
+        "pr": 1
+      },
+      "assessed": {
+        "date": "2026-12-18",
+        "version": "0.1.5"
+      },
+      "criteria": {
+        "maintained": {
+          "holds": true,
+          "why": "68 releases in the twelve months to 18 December 2026; 0.1.7 is of the day before, and the repository was pushed to that same day."
+        },
+        "maintainers": {
+          "holds": true,
+          "why": "The PyPI project has one owner account, zensical, but the repository belongs to the zensical organisation on GitHub."
+        },
+        "licence": {
+          "holds": true
+        },
+        "releasePolicy": {
+          "holds": false,
+          "why": "Still 0.x, with several releases a month, and any of them may change templates this site overrides. So it is pinned exactly and the tests build the whole site with every update."
+        },
+        "footprint": {
+          "holds": true,
+          "why": "Ten transitive pins, all with hashes, and a compiled wheel for the runners, so nothing is built at install time."
+        },
+        "needed": {
+          "holds": true,
+          "why": "It builds the site. MkDocs could do the same, but this site is the pilot for moving the IOU architecture site from MkDocs to Zensical (sgort/iou-architectuur#129)."
+        }
+      },
+      "outcome": "keep",
+      "status": "assessed"
+    },
+    {
+      "name": "pytest",
+      "manifest": "dev",
+      "added": {
+        "date": "2026-12-18",
+        "pr": 3
+      },
+      "assessed": {
+        "date": "2026-12-18",
+        "version": "9.2.0"
+      },
+      "criteria": {
+        "maintained": {
+          "holds": true,
+          "why": "Four releases in the twelve months to 18 December 2026; the locked 9.2.0 is of 27 October 2026."
+        },
+        "maintainers": {
+          "holds": true,
+          "why": "Seven PyPI owners, and the repository belongs to the pytest-dev organisation on GitHub."
+        },
+        "licence": {
+          "holds": true
+        },
+        "releasePolicy": {
+          "holds": true,
+          "why": "Semantic versions with a changelog per release, and a deprecation warning before something is removed in a major."
+        },
+        "footprint": {
+          "holds": true,
+          "why": "A pure Python wheel that adds three more pins to the development requirements: iniconfig, packaging and pluggy."
+        },
+        "needed": {
+          "holds": true,
+          "why": "The tests of the dependency scripts in scripts/test/ are shared with open-regels/cprmv and use its fixtures and parametrize; rewriting them for unittest would make every later fix a manual port."
+        }
+      },
+      "outcome": "keep",
+      "status": "assessed"
+    }
+  ],
+  "cooldownOverrides": []
+}

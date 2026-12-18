@@ -1,0 +1,5 @@
+# Designs and plans. Not published and not run.
+docs/superpowers/
+
+# Test data of the dependency scripts: cut-down answers from PyPI.
+scripts/test/fixtures/
