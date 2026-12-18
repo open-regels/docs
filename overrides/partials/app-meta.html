@@ -1,0 +1,11 @@
+{#- The release a page describes. scripts/build.py stops if page.meta.app is not in the record. -#}
+{% for app in config.extra.apps if app.id == page.meta.app %}
+<p class="or-app-meta">
+  <span>{% if app.icon %}{{ app.icon | e }} {% endif %}<strong>{{ app.name | e }}</strong></span>
+  <code>{{ app.version | e }}</code>
+  <span class="or-badge or-badge--{{ app.environment }}">{{ app.environment | upper }}</span>
+  {% if app.build %}
+  <a class="or-build" href="{{ app.build.run_url | e }}">build {{ app.build.sha[:7] }} · #{{ app.build.run }}</a>
+  {% endif %}
+</p>
+{% endfor %}

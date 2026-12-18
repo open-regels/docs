@@ -1,0 +1,129 @@
+# The English build. Do not build with this file directly: scripts/build.py appends
+# docs/data/versions.json to it. Keep it in step with zensical.nl.toml.
+
+[project]
+site_name = "Open Regels documentation"
+site_description = "Documentation for the open-regels applications"
+site_url = "https://docs.open-regels.nl/"
+copyright = "EUPL 1.2"
+docs_dir = "docs/en"
+site_dir = "site"
+extra_css = ["stylesheets/or.css"]
+nav = [
+  { "Home" = "index.md" },
+  { "Cross-cutting" = [
+    { "Contributing to this site" = [
+      "contributing/index.md",
+      { "Building the site" = "contributing/building.md" },
+      { "Two languages" = "contributing/languages.md" },
+      { "The version record" = "contributing/versions.md" },
+      { "Built with Zensical" = "contributing/zensical.md" },
+    ] },
+  ] },
+]
+
+[project.theme]
+language = "en"
+custom_dir = "overrides"
+# No navigation.instant: it keeps the header of the first page, and the language selector
+# in the header links to the current page.
+features = [
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+
+[[project.extra.alternate]]
+name = "English"
+link = "/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "Nederlands"
+link = "/nl/"
+lang = "nl"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/open-regels/docs"
+name = "open-regels/docs"
+
+# What the theme overrides say in this language.
+[project.extra.labels]
+built_on = "Documentation built on"
+last_patch = "Last change"
+status_intro = "The release of each application that these pages describe."
+col_app = "Application"
+col_version = "Version"
+col_environment = "Environment"
+col_commit = "Commit"
+col_commit_date = "Commit date"
+no_apps = "No application is documented yet."
+
+# The 404 page is in both languages, so this list is the same in both configurations.
+[[project.extra.not_found]]
+lang = "en"
+title = "Page not found"
+body = "This page does not exist, or it has moved."
+home = "To the English home page"
+link = "/"
+
+[[project.extra.not_found]]
+lang = "nl"
+title = "Pagina niet gevonden"
+body = "Deze pagina bestaat niet of is verplaatst."
+home = "Naar de Nederlandse startpagina"
+link = "/nl/"
