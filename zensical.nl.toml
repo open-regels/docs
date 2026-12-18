@@ -11,11 +11,41 @@ site_dir = "site/nl"
 extra_css = ["stylesheets/or.css"]
 nav = [
   { "Home" = "index.md" },
+  { "PA" = [
+    "pa/index.md",
+    { "Functies" = [
+      "pa/features/index.md",
+      { "De prognose en de status" = "pa/features/forecast.md" },
+      { "De uitleg" = "pa/features/explanation.md" },
+      { "Mogelijkheden vergelijken" = "pa/features/scenarios.md" },
+      { "De proefomgeving" = "pa/features/sandbox.md" },
+    ] },
+    { "Handleidingen" = [
+      { "Een prognose maken" = "pa/guides/forecast.md" },
+      { "Andere situaties bekijken" = "pa/guides/situations.md" },
+      { "Feedback geven" = "pa/guides/feedback.md" },
+    ] },
+    { "Voor ontwikkelaars" = [
+      "pa/developer/index.md",
+      { "PA lokaal draaien" = "pa/developer/setup.md" },
+      { "Testen" = "pa/developer/testing.md" },
+      { "De beslissingen wijzigen" = "pa/developer/decisions.md" },
+      { "Deployment en beveiliging" = "pa/developer/deployment.md" },
+    ] },
+    { "Naslag" = [
+      { "API" = "pa/reference/api.md" },
+      { "De beslissingen" = "pa/reference/decisions.md" },
+      { "De cijfers voor 2026" = "pa/reference/parameters.md" },
+      { "Pagina's en instellingen" = "pa/reference/configuration.md" },
+      { "Begrippen" = "pa/reference/glossary.md" },
+    ] },
+  ] },
   { "Overkoepelend" = [
     { "Bijdragen aan deze site" = [
       "contributing/index.md",
       { "De site bouwen" = "contributing/building.md" },
       { "Twee talen" = "contributing/languages.md" },
+      { "Schermafbeeldingen" = "contributing/screenshots.md" },
       { "Het versieoverzicht" = "contributing/versions.md" },
       { "Controles en afhankelijkheden" = "contributing/checks.md" },
       { "Gebouwd met Zensical" = "contributing/zensical.md" },

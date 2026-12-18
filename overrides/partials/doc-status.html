@@ -19,10 +19,10 @@
     <tbody>
       {% for app in config.extra.apps %}
       <tr>
-        <td>{% if app.icon %}{{ app.icon | e }} {% endif %}<a href="{{ app.site_url | e }}">{{ app.name | e }}</a></td>
+        <td>{% if app.icon %}{{ app.icon | e }} {% endif %}<a href="{{ app.site_url | e }}" target="_blank" rel="noopener">{{ app.name | e }}</a></td>
         <td><code>{{ app.version | e }}</code></td>
         <td><span class="or-badge or-badge--{{ app.environment }}">{{ app.environment | upper }}</span></td>
-        <td><a href="{{ app.repo_url | e }}/commit/{{ app.commit }}">{{ app.commit[:7] }}</a></td>
+        <td><a href="{{ app.repo_url | e }}/commit/{{ app.commit }}" target="_blank" rel="noopener">{{ app.commit[:7] }}</a></td>
         <td>{{ app.commit_date }}</td>
       </tr>
       {% endfor %}

@@ -84,18 +84,46 @@ class CommittedSite(unittest.TestCase):
             self.assertIn("stylesheets/or.css", self.project.html(f"{prefix}index.html"))
             self.assertIn(".or-badge--acc", self.project.html(f"{prefix}stylesheets/or.css"))
 
-    def test_status_table_without_apps(self):
-        for name, label in (
-            ("index.html", "No application is documented yet."),
-            ("nl/index.html", "Er is nog geen applicatie gedocumenteerd."),
-        ):
-            page = self.project.html(name)
-            self.assertIn("or-doc-status", page)
-            self.assertIn("2026-12-11", page)
-            self.assertIn(label, page)
+    def test_images_are_served_once_for_both_languages(self):
+        site = self.project.root / "site"
+        for image in (ROOT / "docs" / "images").rglob("*.png"):
+            name = image.relative_to(ROOT / "docs").as_posix()
+            self.assertTrue((site / name).is_file(), name)
+        self.assertFalse((site / "nl" / "images").exists())
 
     def test_status_table_is_on_home_only(self):
         self.assertNotIn("or-doc-status", self.project.html("contributing/index.html"))
+
+    def test_status_table_is_just_above_the_applications(self):
+        for name, title in (("index.html", "The applications"), ("nl/index.html", "De applicaties")):
+            page = self.project.html(name)
+            self.assertEqual(page.count("or-doc-status"), 1)
+            start = page.index('<div class="admonition info or-doc-status">')
+            between = page[start:].split("</div>", 1)[1].split("<h2", 1)
+            self.assertEqual(between[0].strip(), "", name)
+            self.assertIn(title, between[1].split("</h2>")[0])
+
+    def test_every_page_has_the_social_card_of_its_language(self):
+        site = self.project.root / "site"
+        for path in site.rglob("*.html"):
+            name = path.relative_to(site).as_posix()
+            lang, prefix = ("nl", "nl/") if name.startswith("nl/") else ("en", "")
+            card = f"{prefix}assets/images/social-card-{lang}.png"
+            with self.subTest(page=name):
+                self.assertIn(
+                    f'<meta property="og:image" content="https://docs.open-regels.nl/{card}">',
+                    self.project.html(name),
+                )
+                self.assertTrue((site / card).is_file(), card)
+
+    def test_home_is_shared_under_the_name_of_the_site(self):
+        for name, title in (
+            ("index.html", "Open Regels documentation"),
+            ("nl/index.html", "Documentatie Open Regels"),
+        ):
+            self.assertIn(
+                f'<meta property="og:title" content="{title}">', self.project.html(name)
+            )
 
     def test_alternate_links_keep_the_page(self):
         def selector(name):
@@ -169,6 +197,19 @@ class SiteWithAnApp(unittest.TestCase):
             ):
                 self.assertIn(text, table)
 
+    def test_links_in_the_applications_tables_open_in_a_new_tab(self):
+        for name in ("index.html", "nl/index.html"):
+            page = self.project.html(name)
+            tables = re.findall(r"<table>.*?</table>", page, re.S)
+            self.assertEqual(len(tables), 2, "the status table and the applications table")
+            for table in tables:
+                links = re.findall(r"<a [^>]*>", table)
+                self.assertTrue(links)
+                for link in links:
+                    with self.subTest(page=name, link=link):
+                        self.assertIn('target="_blank"', link)
+                        self.assertIn('rel="noopener"', link)
+
     def test_last_change_is_in_the_language_of_the_page(self):
         for name, shown, other in (
             ("index.html", "A fixture record", "Een testoverzicht"),
@@ -193,6 +234,27 @@ class SiteWithAnApp(unittest.TestCase):
         self.assertNotIn("or-build", page)
 
 
+class SiteWithoutApps(unittest.TestCase):
+    def test_status_table_without_apps(self):
+        project = ProjectCopy(self)
+        for path in (project.root / "docs").glob("*/pa/**/*.md"):
+            text = path.read_text(encoding="utf-8")
+            path.write_text(text.replace("---\napp: pa\n---\n", ""), encoding="utf-8")
+        record = json.loads(COMMITTED.read_text(encoding="utf-8"))
+        record["apps"] = []
+        project.write("empty.json", json.dumps(record))
+        code, output = project.build(project.root / "empty.json")
+        self.assertEqual(code, 0, output)
+        for name, label in (
+            ("index.html", "No application is documented yet."),
+            ("nl/index.html", "Er is nog geen applicatie gedocumenteerd."),
+        ):
+            page = project.html(name)
+            self.assertIn("or-doc-status", page)
+            self.assertIn("2026-12-11", page)
+            self.assertIn(label, page)
+
+
 class FailingBuilds(unittest.TestCase):
     def setUp(self):
         self.project = ProjectCopy(self)
@@ -210,6 +272,14 @@ class FailingBuilds(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("bad.json", output)
         self.assertIn("last_patch", output)
+        self.assertFalse((self.project.root / "site").exists())
+
+    def test_build_stops_on_a_missing_image(self):
+        for lang in ("en", "nl"):
+            self.project.append(f"docs/{lang}/contributing/index.md", "\n![x](/images/pa/no.png)\n")
+        code, output = self.project.build()
+        self.assertEqual(code, 1)
+        self.assertIn("there is no image docs/images/pa/no.png", output)
         self.assertFalse((self.project.root / "site").exists())
 
     def test_unknown_app_fails_the_build(self):

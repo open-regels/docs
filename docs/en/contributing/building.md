@@ -38,7 +38,8 @@ To build without the preview, run `python scripts/build.py`. The result is in `s
 
 ```mermaid
 flowchart TD
-  parity["Compare the English and Dutch pages"] --> record["Check the version record"]
+  parity["Compare the English and Dutch pages"] --> images["Check the images"]
+  images --> record["Check the version record"]
   record --> config["Add the record to both configurations"]
   config --> en["Build English into site/"]
   en --> nl["Build Dutch into site/nl/"]
@@ -62,5 +63,5 @@ python -m unittest discover -s tests -v
 ```
 
 Run this with the virtual environment active. The tests cover the version record, the
-comparison of the two languages and the preview, and they build the whole site in a temporary folder to
+comparison of the two languages, the images and the preview, and they build the whole site in a temporary folder to
 check the result. The pipeline runs the same tests.
