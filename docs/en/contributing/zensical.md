@@ -1,6 +1,6 @@
 # Built with Zensical
 
-This site runs on [Zensical](https://zensical.org/) 0.1.6, the successor to Material for
+This site runs on [Zensical](https://zensical.org/), the successor to Material for
 MkDocs from the same team. It is also a trial for the IOU architecture site, which has to
 leave MkDocs before May 2027
 ([iou-architectuur#129](https://github.com/sgort/iou-architectuur/issues/129)). This page

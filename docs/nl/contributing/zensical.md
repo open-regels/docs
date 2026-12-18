@@ -1,6 +1,6 @@
 # Gebouwd met Zensical
 
-Deze site draait op [Zensical](https://zensical.org/) 0.1.6, de opvolger van Material for
+Deze site draait op [Zensical](https://zensical.org/), de opvolger van Material for
 MkDocs, van hetzelfde team. De site is ook een proef voor de IOU-architectuursite, die vóór
 mei 2027 van MkDocs af moet
 ([iou-architectuur#129](https://github.com/sgort/iou-architectuur/issues/129)). Op deze
