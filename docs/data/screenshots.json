@@ -1,1 +1,83 @@
-{}
+{
+  "pa": {
+    "date": "2026-12-18",
+    "build": "v2026.12.0 · build 009c119 · #39",
+    "shots": [
+      {
+        "file": "pa/toevoegen.png",
+        "steps": [
+          ["open", "/inkomsten/toevoegen"],
+          ["fill", "Naam van de uitvoerder", "Verzekeraar Zekerheid"],
+          ["fill", "Bruto bedrag over heel 2026", "5000"],
+          ["fill", "Al ontvangen tot en met 31 augustus 2026", "3350"],
+          ["fill", "Ingehouden loonheffing tot en met 31 augustus 2026", "598"],
+          ["fill", "Ingehouden bijdrage Zvw tot en met 31 augustus 2026", "162,48"],
+          ["choose", "Nee"],
+          ["see", "Soort inkomsten"]
+        ]
+      },
+      {
+        "file": "pa/loonheffingskorting.png",
+        "steps": [
+          ["open", "/inkomsten/toevoegen"],
+          ["fill", "Naam van de uitvoerder", "Verzekeraar Zekerheid"],
+          ["fill", "Bruto bedrag over heel 2026", "5000"],
+          ["fill", "Al ontvangen tot en met 31 augustus 2026", "3350"],
+          ["fill", "Ingehouden loonheffing tot en met 31 augustus 2026", "598"],
+          ["fill", "Ingehouden bijdrage Zvw tot en met 31 augustus 2026", "162,48"],
+          ["choose", "Nee"],
+          ["click", "Toevoegen"],
+          ["see", "De lijfrente is toegevoegd."],
+          ["click", "Inkomsten bevestigen"],
+          ["see", "Wij veranderen niets bij de instanties."],
+          ["see", "Aandachtspunt:"]
+        ]
+      },
+      {
+        "file": "pa/prognose.png",
+        "steps": [
+          ["open", "/inkomsten/toevoegen"],
+          ["fill", "Naam van de uitvoerder", "Verzekeraar Zekerheid"],
+          ["fill", "Bruto bedrag over heel 2026", "5000"],
+          ["fill", "Al ontvangen tot en met 31 augustus 2026", "3350"],
+          ["fill", "Ingehouden loonheffing tot en met 31 augustus 2026", "598"],
+          ["fill", "Ingehouden bijdrage Zvw tot en met 31 augustus 2026", "162,48"],
+          ["choose", "Nee"],
+          ["click", "Toevoegen"],
+          ["see", "De lijfrente is toegevoegd."],
+          ["click", "Inkomsten bevestigen"],
+          ["see", "Wij veranderen niets bij de instanties."],
+          ["open", "/prognose"],
+          ["see", "Opbouw van het verwachte saldo"]
+        ]
+      },
+      {
+        "file": "pa/scenarios.png",
+        "steps": [
+          ["open", "/inkomsten/toevoegen"],
+          ["fill", "Naam van de uitvoerder", "Verzekeraar Zekerheid"],
+          ["fill", "Bruto bedrag over heel 2026", "5000"],
+          ["fill", "Al ontvangen tot en met 31 augustus 2026", "3350"],
+          ["fill", "Ingehouden loonheffing tot en met 31 augustus 2026", "598"],
+          ["fill", "Ingehouden bijdrage Zvw tot en met 31 augustus 2026", "162,48"],
+          ["choose", "Nee"],
+          ["click", "Toevoegen"],
+          ["see", "De lijfrente is toegevoegd."],
+          ["click", "Inkomsten bevestigen"],
+          ["see", "Wij veranderen niets bij de instanties."],
+          ["open", "/scenarios"],
+          ["see", "Vanaf september"]
+        ]
+      },
+      {
+        "file": "pa/niet-berekenbaar.png",
+        "steps": [
+          ["open", "/"],
+          ["scenario", "Loonheffing ontbreekt"],
+          ["open", "/prognose"],
+          ["see", "We kunnen uw belasting nu niet berekenen"]
+        ]
+      }
+    ]
+  }
+}

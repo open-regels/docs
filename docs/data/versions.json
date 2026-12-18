@@ -1,11 +1,31 @@
 {
   "last_patch": {
     "date": "2026-12-18",
-    "kind": { "en": "Scaffold", "nl": "Eerste opzet" },
+    "kind": {
+      "en": "First pass",
+      "nl": "Eerste versie"
+    },
     "summary": {
-      "en": "The first version of the site itself, in two languages.",
-      "nl": "De eerste versie van de site zelf, in twee talen."
+      "en": "The first pages about PA: features, user guides, developer docs and reference.",
+      "nl": "De eerste pagina's over PA: functies, handleidingen, documentatie voor ontwikkelaars en naslag."
     }
   },
-  "apps": []
+  "apps": [
+    {
+      "id": "pa",
+      "name": "PA",
+      "icon": "🧾",
+      "version": "2026.12.0",
+      "environment": "acc",
+      "commit": "66916afa366b8310a41d1b7e4449a03cdbcd4089",
+      "commit_date": "2026-12-15",
+      "build": {
+        "sha": "009c1192ab2982e3362fb5c3d016a3098f0349f0",
+        "run": 39,
+        "run_url": "https://github.com/open-regels/pa/actions/runs/49315847991"
+      },
+      "repo_url": "https://github.com/open-regels/pa",
+      "site_url": "https://acc.pa.open-regels.nl"
+    }
+  ]
 }

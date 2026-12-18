@@ -11,6 +11,35 @@ site_dir = "site"
 extra_css = ["stylesheets/or.css"]
 nav = [
   { "Home" = "index.md" },
+  { "PA" = [
+    "pa/index.md",
+    { "Features" = [
+      "pa/features/index.md",
+      { "The forecast and its status" = "pa/features/forecast.md" },
+      { "The explanation" = "pa/features/explanation.md" },
+      { "Comparing options" = "pa/features/scenarios.md" },
+      { "The test environment" = "pa/features/sandbox.md" },
+    ] },
+    { "User Guides" = [
+      { "Make a forecast" = "pa/guides/forecast.md" },
+      { "Try other situations" = "pa/guides/situations.md" },
+      { "Send feedback" = "pa/guides/feedback.md" },
+    ] },
+    { "Developer Docs" = [
+      "pa/developer/index.md",
+      { "Run PA locally" = "pa/developer/setup.md" },
+      { "Testing" = "pa/developer/testing.md" },
+      { "Change the decisions" = "pa/developer/decisions.md" },
+      { "Deployment and security" = "pa/developer/deployment.md" },
+    ] },
+    { "Reference" = [
+      { "API" = "pa/reference/api.md" },
+      { "The decisions" = "pa/reference/decisions.md" },
+      { "The 2026 figures" = "pa/reference/parameters.md" },
+      { "Pages and settings" = "pa/reference/configuration.md" },
+      { "Dutch terms" = "pa/reference/glossary.md" },
+    ] },
+  ] },
   { "Cross-cutting" = [
     { "Contributing to this site" = [
       "contributing/index.md",

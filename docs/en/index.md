@@ -11,8 +11,8 @@ button at the top of the page takes you to the same page in the other language.
 
 ## The applications
 
-Two applications come first. Their pages are still to be written; until then, the
-repositories and the sites themselves are the place to look.
+Two applications come first. [The pages about PA](pa/index.md) are here. Those about LVG are
+still to be written; until then, its repository and its sites are the place to look.
 
 | Application | What it is | Sites | Repository |
 | --- | --- | --- | --- |

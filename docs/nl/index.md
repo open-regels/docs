@@ -11,8 +11,8 @@ taalknop bovenaan gaat u naar dezelfde pagina in de andere taal.
 
 ## De applicaties
 
-We beginnen met twee applicaties. Hun pagina's moeten nog worden geschreven. Tot die tijd
-kunt u terecht op de sites zelf en in de repository's.
+We beginnen met twee applicaties. [De pagina's over PA](pa/index.md) zijn er. Die over LVG
+moeten nog worden geschreven. Tot die tijd kunt u terecht op de sites en in de repository van LVG.
 
 | Applicatie | Wat het is | Sites | Repository |
 | --- | --- | --- | --- |
