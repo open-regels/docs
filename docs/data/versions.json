@@ -1,0 +1,11 @@
+{
+  "last_patch": {
+    "date": "2026-12-18",
+    "kind": { "en": "Scaffold", "nl": "Eerste opzet" },
+    "summary": {
+      "en": "The first version of the site itself, in two languages.",
+      "nl": "De eerste versie van de site zelf, in twee talen."
+    }
+  },
+  "apps": []
+}
