@@ -1,0 +1,7 @@
+site/
+.cache/
+_build.*.toml
+__pycache__/
+.venv/
+venv/
+.superpowers/

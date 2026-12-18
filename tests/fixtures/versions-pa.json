@@ -1,0 +1,28 @@
+{
+  "last_patch": {
+    "date": "2026-12-11",
+    "kind": { "en": "Component sync", "nl": "Applicatie bijgewerkt" },
+    "summary": {
+      "en": "A fixture record with one application.",
+      "nl": "Een testoverzicht met één applicatie."
+    }
+  },
+  "apps": [
+    {
+      "id": "pa",
+      "name": "PA",
+      "icon": "🧾",
+      "version": "2026.12.0",
+      "environment": "acc",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "commit_date": "2026-12-10",
+      "build": {
+        "sha": "abcdef0123456789",
+        "run": 17,
+        "run_url": "https://github.com/open-regels/pa/actions/runs/1"
+      },
+      "repo_url": "https://github.com/open-regels/pa",
+      "site_url": "https://acc.pa.open-regels.nl"
+    }
+  ]
+}

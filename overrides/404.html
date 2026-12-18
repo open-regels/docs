@@ -1,0 +1,12 @@
+{#- Azure Static Web Apps has one 404 page per site, so this one is in both languages. -#}
+{% extends "main.html" %}
+
+{% block content %}
+  {% for text in config.extra.not_found %}
+  <section class="or-not-found" lang="{{ text.lang }}">
+    <h1>{{ text.title | e }}</h1>
+    <p>{{ text.body | e }}</p>
+    <p><a href="{{ text.link }}">{{ text.home | e }}</a></p>
+  </section>
+  {% endfor %}
+{% endblock %}

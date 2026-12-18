@@ -1,0 +1,34 @@
+/* Shared by both languages: the app line, the environment badges and the status table. */
+.or-app-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 0.7rem;
+}
+
+/* Dark text on both colours: white on this orange or green is too faint to read. */
+.or-badge {
+  display: inline-block;
+  padding: 0 0.35rem;
+  border-radius: 0.15rem;
+  color: #111;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.or-badge--acc {
+  background: #f59e0b;
+}
+
+.or-badge--stable {
+  background: #16a34a;
+}
+
+.or-not-found + .or-not-found {
+  margin-top: 2rem;
+}
