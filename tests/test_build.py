@@ -103,6 +103,28 @@ class CommittedSite(unittest.TestCase):
             self.assertEqual(between[0].strip(), "", name)
             self.assertIn(title, between[1].split("</h2>")[0])
 
+    def test_every_page_has_the_social_card_of_its_language(self):
+        site = self.project.root / "site"
+        for path in site.rglob("*.html"):
+            name = path.relative_to(site).as_posix()
+            lang, prefix = ("nl", "nl/") if name.startswith("nl/") else ("en", "")
+            card = f"{prefix}assets/images/social-card-{lang}.png"
+            with self.subTest(page=name):
+                self.assertIn(
+                    f'<meta property="og:image" content="https://docs.open-regels.nl/{card}">',
+                    self.project.html(name),
+                )
+                self.assertTrue((site / card).is_file(), card)
+
+    def test_home_is_shared_under_the_name_of_the_site(self):
+        for name, title in (
+            ("index.html", "Open Regels documentation"),
+            ("nl/index.html", "Documentatie Open Regels"),
+        ):
+            self.assertIn(
+                f'<meta property="og:title" content="{title}">', self.project.html(name)
+            )
+
     def test_alternate_links_keep_the_page(self):
         def selector(name):
             return re.findall(r'<a href="([^"]+)" hreflang="(\w+)"', self.project.html(name))
