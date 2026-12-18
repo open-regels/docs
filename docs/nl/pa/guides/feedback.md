@@ -20,7 +20,8 @@ waar het u opviel.
 5. Zet een vinkje bij de controle dat u geen robot bent. Pas daarna werkt `Versturen`.
 6. Druk op `Versturen`. Dat kan enkele seconden duren.
 
-U krijgt een nummer. Noem dat als u later contact opneemt over uw melding.
+U krijgt een nummer. Noem dat als u later contact opneemt over uw melding. Een korte samenvatting, zonder
+uw naam, komt ook in [de lijst met feedback](../feedback.md) op deze site.
 
 Het formulier stuurt ook mee op welke pagina u was, welke voorbeeldsituatie u had gekozen, welke build
 er draaide en welke browser u gebruikt. Dat hoeft u dus niet te beschrijven.

@@ -19,7 +19,8 @@ where you noticed it.
 5. Tick the check that you are not a robot. `Versturen` works only after that.
 6. Press `Versturen`. Sending can take a few seconds.
 
-You get a number. Mention it if you contact the team about your message.
+You get a number. Mention it if you contact the team about your message. A short summary, without your
+name, also appears in [the list of feedback](../feedback.md) on this site.
 
 The form also sends the page you were on, the example situation, the build of the site and the
 type of browser, so you do not have to describe those.
