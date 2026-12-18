@@ -94,6 +94,15 @@ class CommittedSite(unittest.TestCase):
     def test_status_table_is_on_home_only(self):
         self.assertNotIn("or-doc-status", self.project.html("contributing/index.html"))
 
+    def test_status_table_is_just_above_the_applications(self):
+        for name, title in (("index.html", "The applications"), ("nl/index.html", "De applicaties")):
+            page = self.project.html(name)
+            self.assertEqual(page.count("or-doc-status"), 1)
+            start = page.index('<div class="admonition info or-doc-status">')
+            between = page[start:].split("</div>", 1)[1].split("<h2", 1)
+            self.assertEqual(between[0].strip(), "", name)
+            self.assertIn(title, between[1].split("</h2>")[0])
+
     def test_alternate_links_keep_the_page(self):
         def selector(name):
             return re.findall(r'<a href="([^"]+)" hreflang="(\w+)"', self.project.html(name))
