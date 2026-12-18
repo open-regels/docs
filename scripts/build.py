@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from scripts.images import check_images  # noqa: E402
 from scripts.parity import check_parity  # noqa: E402
 from scripts.versions import VersionsError, load_versions, render_extra_toml  # noqa: E402
 
@@ -53,7 +54,7 @@ def _zensical(root: Path, config: str) -> int:
 
 
 def build(root: Path, versions: Path, built: str | None = None) -> int:
-    messages = check_parity(root)
+    messages = check_parity(root) + check_images(root)
     try:
         record = load_versions(versions)
         messages += _unknown_apps(root, record)
@@ -78,6 +79,9 @@ def build(root: Path, versions: Path, built: str | None = None) -> int:
             return 1
     # Azure Static Web Apps reads its configuration from the root of the site.
     shutil.copy(root / "staticwebapp.config.json", root / "site")
+    # Once, for both languages: every page links to /images/.
+    if (root / "docs" / "images").is_dir():
+        shutil.copytree(root / "docs" / "images", root / "site" / "images")
     return 0
 
 

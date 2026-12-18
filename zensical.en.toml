@@ -16,6 +16,7 @@ nav = [
       "contributing/index.md",
       { "Building the site" = "contributing/building.md" },
       { "Two languages" = "contributing/languages.md" },
+      { "Screenshots" = "contributing/screenshots.md" },
       { "The version record" = "contributing/versions.md" },
       { "Checks and dependencies" = "contributing/checks.md" },
       { "Built with Zensical" = "contributing/zensical.md" },

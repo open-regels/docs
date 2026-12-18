@@ -43,6 +43,10 @@ hash against GitHub. When Renovate updates an action, update its row on the same
 Not pinned by hash: the command-line tools above are exact versions, but pip and npx
 resolve the packages those tools need at run time. None of them builds the site.
 
+Not pinned by hash either: the Chromium that `python -m playwright install chromium` downloads.
+The locked Playwright version decides which build it is. It is used by hand only, to take the
+screenshots. No workflow installs Playwright or runs it.
+
 Not covered at all: the fonts and the diagram script that the published pages load from other
 sites (#2).
 
@@ -52,7 +56,7 @@ sites (#2).
 | --- | --- | --- |
 | `audit` | `audit.yml` | Workflow analysis (zizmor), Renovate configuration, this table, requirements against `pyproject.toml`, a hash for every package |
 | `scan` | `semgrep.yml` | Semgrep Code and Supply Chain, `semgrep ci --no-suppress-errors` |
-| `build` | `build.yml` | Tests, both languages side by side, broken links, the whole site |
+| `build` | `build.yml` | Tests, both languages side by side, the images, broken links, the whole site |
 | `requirements-review` | `requirements-review.yml` | What a pull request changes in the requirements, and the dependency gate on it |
 | `requirements-review-comment` | `requirements-review.yml` | Posts the review as one comment; holds the write token and runs no repository code |
 | `dependency-audit` | `dependency-audit.yml` | Daily, `acc` and `main`: fails on any advisory in `requirements.txt`, lists those in development packages. Not a merge check |

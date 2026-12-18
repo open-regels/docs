@@ -28,5 +28,6 @@ application's screen as it is, in Dutch, on both pages. Put names from the code 
 
 ## Files that are the same in both languages
 
-Style sheets that both languages use are in `overrides/`, once. An image belongs next to
-the pages that show it, in both `docs/en/` and `docs/nl/`.
+Style sheets that both languages use are in `overrides/`, once. Images are in `docs/images/`,
+also once. Both pages show the same file, each with a description in its own language.
+[Screenshots](screenshots.md) explains how.

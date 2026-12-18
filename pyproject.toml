@@ -9,7 +9,7 @@ requires-python = ">=3.14"
 dependencies = ["zensical==0.1.5"]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["playwright", "pytest"]
 
 [tool.setuptools]
 # No packages: without this, setuptools guesses from the directory names and stops.

@@ -78,6 +78,45 @@
       },
       "outcome": "keep",
       "status": "assessed"
+    },
+    {
+      "name": "playwright",
+      "manifest": "dev",
+      "added": {
+        "date": "2026-12-18",
+        "pr": 5
+      },
+      "assessed": {
+        "date": "2026-12-18",
+        "version": "1.65.3"
+      },
+      "criteria": {
+        "maintained": {
+          "holds": true,
+          "why": "Thirteen releases in the twelve months to 18 December 2026; the locked 1.65.3 is of 1 December 2026."
+        },
+        "maintainers": {
+          "holds": true,
+          "why": "Three PyPI owners, one of them the microsoft account, and the repository belongs to the microsoft organisation on GitHub."
+        },
+        "licence": {
+          "holds": true
+        },
+        "releasePolicy": {
+          "holds": true,
+          "why": "About one release a month with release notes. Each version is tied to one Chromium build, so the two move together."
+        },
+        "footprint": {
+          "holds": true,
+          "why": "Adds one more pin to the development requirements, greenlet. The browser is a separate download without a hash, made by hand; no workflow installs or runs it."
+        },
+        "needed": {
+          "holds": true,
+          "why": "It takes the screenshots of the applications from their own sites, so they can be taken again after every release. open-regels/pa and open-regels/lvg use Playwright for their walkthroughs."
+        }
+      },
+      "outcome": "keep",
+      "status": "assessed"
     }
   ],
   "cooldownOverrides": []

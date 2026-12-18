@@ -7,7 +7,7 @@ samengevoegd.
 
 | Controle | Waar die naar kijkt |
 | --- | --- |
-| `build` | De tests, de twee talen naast elkaar, kapotte links en de hele site |
+| `build` | De tests, de twee talen naast elkaar, de afbeeldingen, kapotte links en de hele site |
 | `audit` | De workflows, de vaste versies van alles wat de pipeline gebruikt en de lijst met pakketten |
 | `scan` | Bekende beveiligingsproblemen in de code en de pakketten (Semgrep) |
 | `requirements-review` | Wat er in de pakketten verandert en of een nieuw pakket is beoordeeld |

@@ -28,5 +28,6 @@ Nederlands. Zet namen uit de code tussen `backticks`.
 
 ## Bestanden die in beide talen gelijk zijn
 
-Stylesheets die beide talen gebruiken, staan één keer in `overrides/`. Een afbeelding hoort
-bij de pagina's waarop ze te zien is, dus zowel in `docs/en/` als in `docs/nl/`.
+Stylesheets die beide talen gebruiken, staan één keer in `overrides/`. Ook
+afbeeldingen staan er maar één keer, in `docs/images/`. Beide pagina's tonen hetzelfde bestand, met een
+beschrijving in de eigen taal. Bij [Schermafbeeldingen](screenshots.md) leest u hoe dat werkt.

@@ -16,6 +16,7 @@ nav = [
       "contributing/index.md",
       { "De site bouwen" = "contributing/building.md" },
       { "Twee talen" = "contributing/languages.md" },
+      { "Schermafbeeldingen" = "contributing/screenshots.md" },
       { "Het versieoverzicht" = "contributing/versions.md" },
       { "Controles en afhankelijkheden" = "contributing/checks.md" },
       { "Gebouwd met Zensical" = "contributing/zensical.md" },

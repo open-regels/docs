@@ -39,7 +39,8 @@ site. Wilt u alleen bouwen? Gebruik dan `python scripts/build.py`. Het resultaat
 
 ```mermaid
 flowchart TD
-  parity["Nederlandse en Engelse pagina's vergelijken"] --> record["Versieoverzicht controleren"]
+  parity["Nederlandse en Engelse pagina's vergelijken"] --> images["Afbeeldingen controleren"]
+  images --> record["Versieoverzicht controleren"]
   record --> config["Versieoverzicht aan beide configuraties toevoegen"]
   config --> en["Engels bouwen in site/"]
   en --> nl["Nederlands bouwen in site/nl/"]
@@ -62,5 +63,5 @@ python -m unittest discover -s tests -v
 ```
 
 Zorg dat de virtuele omgeving actief is. De tests controleren het versieoverzicht, de
-vergelijking van de twee talen en de voorvertoning. Ook bouwen ze de hele site in een tijdelijke map en kijken
+vergelijking van de twee talen, de afbeeldingen en de voorvertoning. Ook bouwen ze de hele site in een tijdelijke map en kijken
 ze of het resultaat klopt. De pipeline draait dezelfde tests.

@@ -6,7 +6,7 @@ Four checks have to pass before a pull request can be merged into `acc` or `main
 
 | Check | What it looks at |
 | --- | --- |
-| `build` | The tests, the two languages side by side, broken links, and the whole site |
+| `build` | The tests, the two languages side by side, the images, broken links, and the whole site |
 | `audit` | The workflows, the fixed versions of everything the pipeline uses, and the list of packages |
 | `scan` | The code and the packages, for known security problems (Semgrep) |
 | `requirements-review` | What changes in the packages, and whether a new one has been assessed |
