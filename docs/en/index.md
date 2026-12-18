@@ -16,8 +16,8 @@ repositories and the sites themselves are the place to look.
 
 | Application | What it is | Sites | Repository |
 | --- | --- | --- | --- |
-| **PA**, Persoonlijke Assistent | An indicative forecast of the 2026 income tax for AOW pensioners with several sources of income | [stable](https://pa.open-regels.nl), [acceptance](https://acc.pa.open-regels.nl) | [open-regels/pa](https://github.com/open-regels/pa) |
-| **LVG**, MijnOverheid Wonen | The "Wonen" pages for MijnOverheid: property data, roof insulation advice and consent to share data | [stable](https://lvg.open-regels.nl), [acceptance](https://acc.lvg.open-regels.nl) | [open-regels/lvg](https://github.com/open-regels/lvg) |
+| **PA**, Persoonlijke Assistent | An indicative forecast of the 2026 income tax for AOW pensioners with several sources of income | [stable](https://pa.open-regels.nl){target="_blank" rel="noopener"}, [acceptance](https://acc.pa.open-regels.nl){target="_blank" rel="noopener"} | [open-regels/pa](https://github.com/open-regels/pa){target="_blank" rel="noopener"} |
+| **LVG**, MijnOverheid Wonen | The "Wonen" pages for MijnOverheid: property data, roof insulation advice and consent to share data | [stable](https://lvg.open-regels.nl){target="_blank" rel="noopener"}, [acceptance](https://acc.lvg.open-regels.nl){target="_blank" rel="noopener"} | [open-regels/lvg](https://github.com/open-regels/lvg){target="_blank" rel="noopener"} |
 
 Both are sandboxes: the data and the login are mocked, so do not enter real personal data.
 Their feedback forms are real: what you send is stored for the people who build the

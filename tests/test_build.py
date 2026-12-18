@@ -169,6 +169,19 @@ class SiteWithAnApp(unittest.TestCase):
             ):
                 self.assertIn(text, table)
 
+    def test_links_in_the_applications_tables_open_in_a_new_tab(self):
+        for name in ("index.html", "nl/index.html"):
+            page = self.project.html(name)
+            tables = re.findall(r"<table>.*?</table>", page, re.S)
+            self.assertEqual(len(tables), 2, "the status table and the applications table")
+            for table in tables:
+                links = re.findall(r"<a [^>]*>", table)
+                self.assertTrue(links)
+                for link in links:
+                    with self.subTest(page=name, link=link):
+                        self.assertIn('target="_blank"', link)
+                        self.assertIn('rel="noopener"', link)
+
     def test_last_change_is_in_the_language_of_the_page(self):
         for name, shown, other in (
             ("index.html", "A fixture record", "Een testoverzicht"),

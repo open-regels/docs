@@ -16,8 +16,8 @@ kunt u terecht op de sites zelf en in de repository's.
 
 | Applicatie | Wat het is | Sites | Repository |
 | --- | --- | --- | --- |
-| **PA**, Persoonlijke Assistent | Een indicatieve prognose van de inkomstenbelasting 2026 voor AOW'ers met meerdere inkomstenbronnen | [stabiel](https://pa.open-regels.nl), [acceptatie](https://acc.pa.open-regels.nl) | [open-regels/pa](https://github.com/open-regels/pa) |
-| **LVG**, MijnOverheid Wonen | De pagina's "Wonen" voor MijnOverheid: woninggegevens, advies over dakisolatie en toestemming om gegevens te delen | [stabiel](https://lvg.open-regels.nl), [acceptatie](https://acc.lvg.open-regels.nl) | [open-regels/lvg](https://github.com/open-regels/lvg) |
+| **PA**, Persoonlijke Assistent | Een indicatieve prognose van de inkomstenbelasting 2026 voor AOW'ers met meerdere inkomstenbronnen | [stabiel](https://pa.open-regels.nl){target="_blank" rel="noopener"}, [acceptatie](https://acc.pa.open-regels.nl){target="_blank" rel="noopener"} | [open-regels/pa](https://github.com/open-regels/pa){target="_blank" rel="noopener"} |
+| **LVG**, MijnOverheid Wonen | De pagina's "Wonen" voor MijnOverheid: woninggegevens, advies over dakisolatie en toestemming om gegevens te delen | [stabiel](https://lvg.open-regels.nl){target="_blank" rel="noopener"}, [acceptatie](https://acc.lvg.open-regels.nl){target="_blank" rel="noopener"} | [open-regels/lvg](https://github.com/open-regels/lvg){target="_blank" rel="noopener"} |
 
 Het zijn allebei proefomgevingen: de gegevens en het inloggen zijn nagebootst. Vul dus geen
 echte persoonsgegevens in. De feedbackformulieren zijn wel echt: wat u daarmee
