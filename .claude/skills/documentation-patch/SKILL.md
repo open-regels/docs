@@ -155,10 +155,16 @@ Read the whole diff once more against the code, with the neighbouring sentences:
 section is worse than an old one.
 
 Report what changed, what was checked and left as it was, the pictures that changed, the issues with
-their links (or "no findings"), and what the owner still has to do: look at the pages with
-`python scripts/serve.py`, and judge the feedback summaries. Then stage, show the commit message with
-its body, and ask before committing. The way to `acc` and `main` is a pull request, which the owner
-merges.
+their links (or "no findings"), and what the owner still has to do: judge the feedback summaries,
+and look at the pages. Give both commands, because the preview needs the virtual environment:
+
+```bash
+source venv/Scripts/activate    # Linux, macOS: source venv/bin/activate
+python scripts/serve.py
+```
+
+Then stage, show the commit message with its body, and ask before committing. The way to `acc` and
+`main` is a pull request, which the owner merges.
 
 ## Adding an application
 

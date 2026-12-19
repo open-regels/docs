@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from scripts.build import build  # noqa: E402
+from scripts.build import build, has_zensical  # noqa: E402
 
 SOURCES = ("docs/**/*", "overrides/**/*", "zensical.*.toml", "staticwebapp.config.json")
 
@@ -121,6 +121,8 @@ def main() -> int:
     parser.add_argument("--port", type=int, default=8000)
     port = parser.parse_args().port
     sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+    if not has_zensical():
+        return 1
     try:
         preview = Preview(ROOT, port)
     except OSError:

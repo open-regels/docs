@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
+from importlib.util import find_spec
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,6 +24,14 @@ from scripts.versions import VersionsError, load_versions, render_extra_toml  # 
 
 # English first: a Zensical build empties its output folder, and site/nl/ is inside site/.
 LANGUAGES = ("en", "nl")
+
+NO_ZENSICAL = """Zensical is not installed for this Python:
+  {python}
+Is the virtual environment active? Activate it, and try again:
+  source venv/Scripts/activate    Windows, Git Bash
+  venv\\Scripts\\Activate.ps1       Windows, PowerShell
+  source venv/bin/activate        Linux, macOS
+If it is active: pip install -r requirements.txt"""
 
 _FRONT_MATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)^---[ \t]*$", re.DOTALL | re.MULTILINE)
 _APP = re.compile(r"^[\"']?app[\"']?[ \t]*:[ \t]*(.*?)[ \t]*(?:#.*)?$", re.MULTILINE)
@@ -51,6 +60,14 @@ def _zensical(root: Path, config: str) -> int:
     )
     print(result.stdout, end="")
     return result.returncode
+
+
+def has_zensical() -> bool:
+    """Whether this Python can build; if not, say what to do."""
+    if find_spec("zensical") is not None:
+        return True
+    print(NO_ZENSICAL.format(python=sys.executable))
+    return False
 
 
 def build(root: Path, versions: Path, built: str | None = None) -> int:
@@ -90,7 +107,8 @@ def main() -> int:
     parser.add_argument("--versions", type=Path, default=ROOT / "docs" / "data" / "versions.json")
     # Zensical's own output holds characters that a Windows console code page may lack.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    return build(ROOT, parser.parse_args().versions.resolve())
+    versions = parser.parse_args().versions.resolve()
+    return build(ROOT, versions) if has_zensical() else 1
 
 
 if __name__ == "__main__":
