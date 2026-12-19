@@ -97,7 +97,11 @@ them, and this skill does not fix them. Each becomes part of an issue in **that*
 
 Give the owner:
 
-1. the new entry for `versions.json` and the `last_patch` text in both languages;
+1. the new entry for `versions.json` and the `last_patch` text in both languages. The `summary` is one
+   sentence that says only what changed in the pages, such as "The published versions of the rules,
+   comparing a forecast with another version, and API 1.6.0." The box on the home page shows it between
+   the date in its title and the table with each application and its version, so the sentence repeats
+   neither: no date, and no name with a version of an application;
 2. a table: page, what changes, evidence (file or command). Corrections first, additions after.
    A new section or page comes with its full text in both languages;
 3. the feedback items to add, with both summaries, and those to remove;

@@ -1,7 +1,6 @@
 {
   "last_patch": {
     "date": "2026-12-11",
-    "kind": { "en": "Component sync", "nl": "Applicatie bijgewerkt" },
     "summary": {
       "en": "A fixture record with one application.",
       "nl": "Een testoverzicht met één applicatie."

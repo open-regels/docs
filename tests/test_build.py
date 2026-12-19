@@ -220,6 +220,14 @@ class SiteWithAnApp(unittest.TestCase):
             self.assertIn(shown, page)
             self.assertNotIn(other, page)
 
+    def test_last_change_is_only_the_summary(self):
+        """The date is in the title of the box, and the releases are in its table."""
+        for page in ("index.html", "nl/index.html"):
+            with self.subTest(page=page):
+                box = self.project.html(page).split("or-doc-status")[1]
+                line = box.split("</p>")[1]
+                self.assertRegex(line, r"</strong>: (A fixture record|Een testoverzicht)")
+
     def test_stable_app_without_a_build(self):
         project = ProjectCopy(self)
         project.add_page("pa-probe.md", "---\napp: pa\n---\n\n# Probe\n")

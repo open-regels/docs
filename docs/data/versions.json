@@ -1,13 +1,9 @@
 {
   "last_patch": {
     "date": "2026-12-19",
-    "kind": {
-      "en": "Update after a release",
-      "nl": "Bijgewerkt na een release"
-    },
     "summary": {
-      "en": "PA 2026.12.1: the published versions of the rules, comparing a forecast with another version, and API 1.6.0.",
-      "nl": "PA 2026.12.1: de gepubliceerde versies van de rekenregels, een prognose vergelijken met een andere versie, en API 1.6.0."
+      "en": "The published versions of the rules, comparing a forecast with another version, and API 1.6.0.",
+      "nl": "De gepubliceerde versies van de rekenregels, een prognose vergelijken met een andere versie, en API 1.6.0."
     }
   },
   "apps": [
