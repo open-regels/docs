@@ -63,5 +63,7 @@ python -m unittest discover -s tests -v
 ```
 
 Zorg dat de virtuele omgeving actief is. De tests controleren het versieoverzicht, de
-vergelijking van de twee talen, de afbeeldingen en de voorvertoning. Ook bouwen ze de hele site in een tijdelijke map en kijken
-ze of het resultaat klopt. De pipeline draait dezelfde tests.
+vergelijking van de twee talen, de afbeeldingen, de lijst met feedback, de voorvertoning en het
+script dat de feiten over een release verzamelt. Ook bouwen ze de hele site in een tijdelijke map en
+kijken ze of het resultaat klopt. De tests van de schermafbeeldingen worden overgeslagen als
+[Playwright](screenshots.md) niet is geïnstalleerd. De pipeline draait dezelfde tests.

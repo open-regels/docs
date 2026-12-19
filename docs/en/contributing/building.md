@@ -63,5 +63,6 @@ python -m unittest discover -s tests -v
 ```
 
 Run this with the virtual environment active. The tests cover the version record, the
-comparison of the two languages, the images and the preview, and they build the whole site in a temporary folder to
-check the result. The pipeline runs the same tests.
+comparison of the two languages, the images, the list of feedback, the preview and the script that
+collects the facts about a release. They also build the whole site in a temporary folder to check the
+result. The tests of the screenshots are skipped when [Playwright](screenshots.md) is not installed. The pipeline runs the same tests.

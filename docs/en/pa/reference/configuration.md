@@ -18,6 +18,7 @@ app: pa
 | `/prognose` | Forecast | 5 |
 | `/uitleg` | Explanation | 6 |
 | `/uitleg/gegevens-en-regels` | The data and the rules | 6 |
+| `/uitleg/regelversies` | The versions of the rules. `?vergelijk=` is the version to compare with | 6 |
 | `/scenarios` | Options side by side. `?instantie=` is the payer chosen for option B | 7 |
 | `/volgende-stap` | What to do now | 8 |
 | `/account` | `Mijn account`: what the sandbox is and what it keeps | – |
@@ -30,6 +31,7 @@ Locally they come from `.env.local`, on the sites from the settings of the Stati
 | --- | --- | --- |
 | `OPERATON_BASE_URL` | `http://localhost:8081/engine-rest` | The address of the rule engine |
 | `OPERATON_USER`, `OPERATON_PASSWORD` | `demo`, `demo` | The login, only for an engine on your own computer. Another engine gets no login |
+| `REGELVERSIES_SPARQL_URL` | none | The `https` address where the published versions of the rules are read. Without it there is no forecast, except with a local engine, which does not use it |
 | `PA_SCENARIOS` | `on` locally | `on` lets `X-PA-Scenario` choose an example situation |
 | `PA_OMGEVING` | `lokaal` locally | `acc` or `lokaal` switches the feedback operations on. Anything else, also nothing, is off |
 | `ALTCHA_HMAC_KEY` | a development key locally | Signs the puzzle in the feedback form. Secret |

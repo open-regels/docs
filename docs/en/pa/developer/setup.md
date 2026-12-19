@@ -27,6 +27,10 @@ npm run dev
 The app is on `http://localhost:5173` and the API on `http://localhost:5173/api/v1/`. One command
 runs both. After a change in `api/`, restart it.
 
+A local engine has no publication to follow. Instead, the API looks on your own engine for the version
+that `api/src/regels/opgenomen.js` names. So run `deploy-dmn-local.sh` again when you update the code and
+the rules have a new version. Otherwise there is no forecast.
+
 ## Settings
 
 Everything has a default that fits the setup above. To change one, put it in `.env.local`, which

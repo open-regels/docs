@@ -59,10 +59,12 @@ instantie zelf verandert er niets.
    een schatting is en hoe het bedrag is opgebouwd.
 3. Druk op `Bekijk berekening` voor de uitleg. Onder `Gebruikte gegevens en regels` staan alle
    gegevens en regels.
+4. Wilt u zien wat andere regels zouden doen? Druk op `Versies van de rekenregels` en daarna op
+   `Vergelijk met de huidige versie`. Met de verzonnen versie 2026.1 is de prognose € 10.150,49.
 
 ## 5. Vergelijk en kies
 
-1. Druk op `Vergelijk wat u kunt doen`.
+1. Ga met `Vorige stap` terug naar `Uw belastingprognose` en druk op `Vergelijk wat u kunt doen`.
 2. Met de korting alleen bij de SVB wordt er vanaf september € 519,88 per maand meer ingehouden. Er
    blijft dan € 8.555,97 over om te betalen.
 3. Kies een andere instantie en druk op `Bereken opnieuw` om het verschil te zien.
@@ -74,7 +76,7 @@ Wilt u opnieuw beginnen? Druk dan op `Opnieuw beginnen` in de gele balk.
 
 | U ziet | Wat u kunt doen |
 | --- | --- |
-| `De berekening is nu niet beschikbaar` | De rekenkern antwoordt niet. Wacht een paar minuten en druk op `Probeer opnieuw` |
+| `De berekening is nu niet beschikbaar` | De rekenkern antwoordt niet, of de gepubliceerde versie van de regels is niet te lezen. Wacht een paar minuten en druk op `Probeer opnieuw` |
 | `Deze uitleg is nu niet beschikbaar.` | Dezelfde oorzaak, in stap 1 en 3. U kunt wel verder |
 | `Geen verbinding` | Controleer uw internetverbinding |
 | Wat u hebt ingevuld, is weg | De server is opnieuw gestart. Voeg de lijfrente opnieuw toe |

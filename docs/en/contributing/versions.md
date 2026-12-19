@@ -37,6 +37,10 @@ Each application has an entry in `apps`:
 `commit` and `build.sha` can differ. An application is not built again for a change that
 does not affect the site, so the build is sometimes older than the newest commit.
 
+After a release, `python scripts/release_evidence.py pa` prints the new entry. It needs `gh` and
+`glab`, both signed in. It leaves `environment` as it is, because the owner decides which site the
+pages describe.
+
 ## Showing the release on a page
 
 Put the `id` of the application at the top of the file:

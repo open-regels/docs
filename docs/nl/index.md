@@ -20,8 +20,8 @@ moeten nog worden geschreven. Tot die tijd kunt u terecht op de sites en in de r
 | **LVG**, MijnOverheid Wonen | De pagina's "Wonen" voor MijnOverheid: woninggegevens, advies over dakisolatie en toestemming om gegevens te delen | [stabiel](https://lvg.open-regels.nl){target="_blank" rel="noopener"}, [acceptatie](https://acc.lvg.open-regels.nl){target="_blank" rel="noopener"} | [open-regels/lvg](https://github.com/open-regels/lvg){target="_blank" rel="noopener"} |
 
 Het zijn allebei proefomgevingen: de gegevens en het inloggen zijn nagebootst. Vul dus geen
-echte persoonsgegevens in. De feedbackformulieren zijn wel echt: wat u daarmee
-verstuurt, wordt bewaard voor de makers van de applicatie.
+echte persoonsgegevens in. De feedbackformulieren op de acceptatiesites zijn wel echt:
+wat u daarmee verstuurt, wordt bewaard voor de makers van de applicatie.
 
 ## Over deze site
 

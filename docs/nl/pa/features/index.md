@@ -19,8 +19,9 @@ PA is één route van acht stappen. Elke stap heeft een eigen pagina, met bovena
 | 7 | `Wat gebeurt er als u uw situatie aanpast?` | Drie [mogelijkheden naast elkaar](scenarios.md) |
 | 8 | `Uw volgende stap` | Wat iemand nu kan doen |
 
-Twee pagina's horen bij een stap, maar zijn er zelf geen: `Inkomsten toevoegen` (stap 2) en de
-pagina waar u de loonheffingskorting bij één instantie opgeeft (stap 3).
+Vier pagina's horen bij een stap, maar zijn er zelf geen: `Inkomsten toevoegen` (stap 2), de pagina
+waar u de loonheffingskorting bij één instantie opgeeft (stap 3), en `Gebruikte gegevens en regels` en
+`Versies van de rekenregels` (allebei stap 6).
 
 ## Wat iemand zelf kan invullen
 
