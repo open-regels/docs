@@ -15,6 +15,7 @@ De gele balk bovenaan elke pagina hoort bij de proefomgeving, niet bij de app. I
 | Inloggen | Is er niet |
 | De berekening | Echt: de regels draaien op een rekenkern, Operaton |
 | De cijfers voor 2026 | Komen uit publicaties van de Belastingdienst en uit het ontwerp, maar zijn nog niet bevestigd |
+| Versie 2026.1 van de regels | Verzonnen, om te laten zien [hoe u twee versies vergelijkt](explanation.md#de-versies-van-de-regels). PA gebruikt die alleen voor de vergelijking |
 | Het feedbackformulier (alleen acceptatie) | Echt: wat u verstuurt, wordt bewaard |
 
 ## De voorbeeldsituaties

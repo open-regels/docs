@@ -4,7 +4,7 @@ app: pa
 
 # De cijfers voor 2026
 
-De tarieven, grenzen en kortingen waarmee PA rekent, vormen samen één set: `2026.1`. Die staat in
+De tarieven, grenzen en kortingen waarmee PA rekent, vormen samen één set: `2026.2`. Die staat in
 de beslissing `parameters_2026`.
 
 !!! warning "Nog niet bevestigd"
@@ -48,6 +48,10 @@ de beslissing `parameters_2026`.
 | `zvwMaximum` | Bijdrage Zvw, maximum bijdrage-inkomen | € 79.409 | BD-zvw | Te bevestigen |
 
 De arbeidskorting telt alleen voor inkomen uit werk. De voorbeeldpersoon heeft dat niet.
+
+De eerdere versie `2026.1` is [een verzonnen voorbeeld](../features/explanation.md#de-versies-van-de-regels).
+Daarin staat één cijfer meer: een vrijstelling van de bijdrage Zvw over de eerste € 10.000
+(`zvwVrijstelling`). Die vrijstelling heeft nooit bestaan.
 
 ## De bronnen
 

@@ -1,13 +1,13 @@
 {
   "last_patch": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "kind": {
-      "en": "First pass",
-      "nl": "Eerste versie"
+      "en": "Update after a release",
+      "nl": "Bijgewerkt na een release"
     },
     "summary": {
-      "en": "The first pages about PA: features, user guides, developer docs and reference.",
-      "nl": "De eerste pagina's over PA: functies, handleidingen, documentatie voor ontwikkelaars en naslag."
+      "en": "PA 2026.12.1: the published versions of the rules, comparing a forecast with another version, and API 1.6.0.",
+      "nl": "PA 2026.12.1: de gepubliceerde versies van de rekenregels, een prognose vergelijken met een andere versie, en API 1.6.0."
     }
   },
   "apps": [
@@ -15,14 +15,14 @@
       "id": "pa",
       "name": "PA",
       "icon": "🧾",
-      "version": "2026.12.0",
+      "version": "2026.12.1",
       "environment": "acc",
-      "commit": "66916afa366b8310a41d1b7e4449a03cdbcd4089",
-      "commit_date": "2026-12-15",
+      "commit": "a2f3af8389a15e4c0feb59bc30a59c10b3e7621d",
+      "commit_date": "2026-12-19",
       "build": {
-        "sha": "009c1192ab2982e3362fb5c3d016a3098f0349f0",
-        "run": 39,
-        "run_url": "https://github.com/open-regels/pa/actions/runs/49315847991"
+        "sha": "a2f3af8389a15e4c0feb59bc30a59c10b3e7621d",
+        "run": 68,
+        "run_url": "https://github.com/open-regels/pa/actions/runs/50492911950"
       },
       "repo_url": "https://github.com/open-regels/pa",
       "site_url": "https://acc.pa.open-regels.nl"

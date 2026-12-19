@@ -19,8 +19,9 @@ PA is one route of eight steps. Every step has its own page, with `Vorige stap` 
 | 7 | `Wat gebeurt er als u uw situatie aanpast?` | Three [options side by side](scenarios.md) |
 | 8 | `Uw volgende stap` | What the person can do now |
 
-Two pages belong to a step without being one themselves: `Inkomsten toevoegen` (step 2) and
-the page where someone states the loonheffingskorting for one payer (step 3).
+Four pages belong to a step without being one themselves: `Inkomsten toevoegen` (step 2), the
+page where someone states the loonheffingskorting for one payer (step 3), and
+`Gebruikte gegevens en regels` and `Versies van de rekenregels` (both step 6).
 
 ## What someone can fill in
 

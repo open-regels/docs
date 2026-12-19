@@ -8,6 +8,9 @@ The rules are in `dmn/pa_prognose_2026.dmn`: eighteen decisions, each written in
 F01 to F12 come from the functional design, and the app shows them under
 `Gebruikte gegevens en regels`.
 
+Together the rules have a version number, now `2026.2`. It is the version tag of `pa_prognose_2026`, and
+[a new version](../developer/decisions.md) counts once it is published.
+
 ## The rules
 
 | Rule | Decision | What it does | Legal basis, as the app shows it |

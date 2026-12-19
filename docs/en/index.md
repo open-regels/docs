@@ -20,8 +20,8 @@ still to be written; until then, its repository and its sites are the place to l
 | **LVG**, MijnOverheid Wonen | The "Wonen" pages for MijnOverheid: property data, roof insulation advice and consent to share data | [stable](https://lvg.open-regels.nl){target="_blank" rel="noopener"}, [acceptance](https://acc.lvg.open-regels.nl){target="_blank" rel="noopener"} | [open-regels/lvg](https://github.com/open-regels/lvg){target="_blank" rel="noopener"} |
 
 Both are sandboxes: the data and the login are mocked, so do not enter real personal data.
-Their feedback forms are real: what you send is stored for the people who build the
-application.
+The feedback forms on the acceptance sites are real: what you send is stored for the people who
+build the application.
 
 ## About this site
 

@@ -7,7 +7,7 @@ app: pa
 Dit is wat mensen hebben gestuurd via [het feedbackformulier](guides/feedback.md) op de acceptatiesite.
 Klap een blok open om meer te lezen.
 
-**14 meldingen, allemaal open** · bijgewerkt op 18 december 2026
+**14 meldingen, allemaal open** · bijgewerkt op 19 december 2026
 
 Van elke melding staat hier een korte samenvatting, niet de oorspronkelijke tekst. Er staat niet bij wie
 de melding stuurde. "Open" betekent dat het team de melding nog niet heeft gesloten, niet dat we doen wat

@@ -1,7 +1,7 @@
 {
   "pa": {
-    "date": "2026-12-18",
-    "build": "v2026.12.0 · build 009c119 · #39",
+    "date": "2026-12-19",
+    "build": "v2026.12.1 · build a2f3af8 · #68",
     "shots": [
       {
         "file": "pa/toevoegen.png",
@@ -49,6 +49,25 @@
           ["see", "Wij veranderen niets bij de instanties."],
           ["open", "/prognose"],
           ["see", "Opbouw van het verwachte saldo"]
+        ]
+      },
+      {
+        "file": "pa/regelversies.png",
+        "steps": [
+          ["open", "/inkomsten/toevoegen"],
+          ["fill", "Naam van de uitvoerder", "Verzekeraar Zekerheid"],
+          ["fill", "Bruto bedrag over heel 2026", "5000"],
+          ["fill", "Al ontvangen tot en met 31 augustus 2026", "3350"],
+          ["fill", "Ingehouden loonheffing tot en met 31 augustus 2026", "598"],
+          ["fill", "Ingehouden bijdrage Zvw tot en met 31 augustus 2026", "162,48"],
+          ["choose", "Nee"],
+          ["click", "Toevoegen"],
+          ["see", "De lijfrente is toegevoegd."],
+          ["click", "Inkomsten bevestigen"],
+          ["see", "Wij veranderen niets bij de instanties."],
+          ["open", "/uitleg/regelversies"],
+          ["click", "Vergelijk met de huidige versie"],
+          ["see", "Uw prognose met twee versies"]
         ]
       },
       {

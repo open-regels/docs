@@ -7,6 +7,8 @@ verbeteren? Dan leest u hier hoe het werkt.
 - [De site bouwen](building.md): wat u nodig hebt en wat er bij het bouwen gebeurt.
 - [Twee talen](languages.md): waar de Nederlandse en Engelse pagina's staan, en de controle
   die ze bij elkaar houdt.
+- [Schermafbeeldingen](screenshots.md): hoe de afbeeldingen worden gemaakt en hoe u er een
+  toevoegt.
 - [Het versieoverzicht](versions.md): hoe een pagina laat zien welke release ze beschrijft.
 - [Controles en afhankelijkheden](checks.md): wat de pipeline controleert en hoe u een pakket
   toevoegt of bijwerkt.
@@ -22,6 +24,14 @@ verbeteren? Dan leest u hier hoe het werkt.
    een eigen voorbeeldadres, zodat u het resultaat vooraf kunt bekijken.
 
 Zonder pull request komt er niets in `acc` of `main`.
+
+## Na een release van een applicatie
+
+De pagina's over de applicatie, de lijst met feedback en de schermafbeeldingen worden in één keer
+bijgewerkt, samen met deze pagina's en de startpagina. Dat gebeurt met `/documentation-patch`, een
+skill voor Claude Code. Die maakt eerst een plan, met bij elke wijziging het bewijs. Pas als de
+eigenaar dat plan heeft goedgekeurd, verandert er iets. De stappen staan in
+[`SKILL.md`](https://github.com/open-regels/docs/blob/acc/.claude/skills/documentation-patch/SKILL.md).
 
 ## Wat we opschrijven
 

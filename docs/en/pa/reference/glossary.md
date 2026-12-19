@@ -23,6 +23,7 @@ The app, the API and the decisions use Dutch terms. These are the ones you meet 
 | **Loonheffingskorting** | The tax credits as a payer applies them every month. Allowed at one payer at a time |
 | **Ouderenkorting** | Tax credit for people who have reached the AOW age |
 | **Peildatum** | Reference date: the data is correct up to this date |
+| **Rekenregels** | The rules and figures PA calculates with. Each version has a number, such as 2026.2 |
 | **Schijf** | Tax bracket |
 | **SVB** | The organisation that pays the AOW |
 | **Termijn** | Instalment |

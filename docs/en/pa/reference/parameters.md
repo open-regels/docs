@@ -4,7 +4,7 @@ app: pa
 
 # The 2026 figures
 
-The rates, limits and credits that PA calculates with are one set, `2026.1`, in the decision
+The rates, limits and credits that PA calculates with are one set, `2026.2`, in the decision
 `parameters_2026`.
 
 !!! warning "Not confirmed"
@@ -52,6 +52,10 @@ The amounts are written as the app writes them: `€ 38.883` is thirty-eight tho
 
 The credit for employed people (`arbeidskorting`) counts only for income from work. The example
 person has none.
+
+The earlier version `2026.1` is [a made-up example](../features/explanation.md#the-versions-of-the-rules).
+It has one figure more, an exemption from the Zvw contribution over the first € 10.000
+(`zvwVrijstelling`). That exemption has never existed.
 
 ## The sources
 
