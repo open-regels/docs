@@ -163,8 +163,44 @@ source venv/Scripts/activate    # Linux, macOS: source venv/bin/activate
 python scripts/serve.py
 ```
 
-Then stage, show the commit message with its body, and ask before committing. The way to `acc` and
-`main` is a pull request, which the owner merges.
+Then stage, show the commit message with its body, and continue with step 6.
+
+## 6. Bring it to the live site
+
+Drive this to the end: after each step, do what follows and name what the owner has to do next. A run
+is finished when the live site shows the release, not when the commit is made. The owner's part is in
+bold. Wait for it each time; one approval never covers the next.
+
+1. **The owner approves the preview and the commit.** A pull request into `acc` gets no preview site,
+   so this is the local preview of step 5. Ask for both in one question. If the owner wants changes,
+   make them, run step 5 again, and ask again.
+2. Commit, push the branch, and open a pull request into `acc`. Wait for its checks
+   (`gh pr checks <n> -R open-regels/docs --watch`) and report them. A failed check is fixed on the
+   branch, with a new commit that the owner approves.
+3. **The owner merges it.** Confirm it: `gh pr view <n> -R open-regels/docs --json state,mergedAt`.
+4. Housekeeping:
+   - `git fetch --prune origin`, check out `acc`, and fast-forward the local `acc` and `main`
+     (`--ff-only`). If that is refused, stop and report it.
+   - Delete the branch with `git branch -d`, and on `origin` if it is still there, only when its head
+     is an ancestor of `origin/acc`.
+   - Report leftover worktrees and stashes, the runs on `acc` for the merge commit, and whether
+     `requirements.txt` changed. This repository has no GitLab mirror.
+5. Open the pull request from `acc` into `main`. First read
+   `git log --no-merges origin/main..origin/acc`: the description covers everything in it, also work
+   that is not from this run. It says what readers get, what changes for the repository, whether
+   dependencies change, and that merging deploys the site. Wait for the checks, and give the owner the
+   address of the preview site from the comment on the pull request, with the pages to look at.
+6. **The owner approves that preview and merges it.**
+7. Wait for the run of `deploy.yml` on `main`. Then read the live pages with `curl`: the application's
+   first page in both languages shows the new version and build, and a new picture answers 200.
+   Fast-forward the local `main`, and report that the site is live. Never delete `acc`.
+
+Never merge a pull request, and never push to `acc` or `main`. Starting this skill is the go-ahead for
+the housekeeping and for opening both pull requests, each after the step before it.
+
+**Coming back later**, for example when the owner says that a pull request is merged: find the place in
+this list with `git status -sb`, `gh pr list -R open-regels/docs --state all -L 5` and
+`git log --oneline origin/main..origin/acc`, and continue from there. Do not start at step 1 again.
 
 ## Adding an application
 
