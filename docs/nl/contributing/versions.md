@@ -31,10 +31,11 @@ Elke applicatie heeft een eigen onderdeel in `apps`:
 | `repo_url` | De repository op GitHub |
 | `site_url` | Het adres van de site op die omgeving |
 
-In `last_patch` staat wanneer deze pagina's voor het laatst zijn gewijzigd (`date`), wat voor
-wijziging het was (`kind`) en waar die over ging (`summary`). De laatste twee staan er in
-beide talen in. De bouwdatum staat niet in het bestand. Die wordt
-bij het bouwen toegevoegd.
+In `last_patch` staat wanneer deze pagina's voor het laatst zijn gewijzigd (`date`) en wat er is
+gewijzigd (`summary`). De samenvatting is er in beide talen, en staat op de startpagina achter
+`Laatste wijziging`. Zet in `summary` geen datum en geen versie van een applicatie: de bouwdatum staat
+al in de titel van het kader en de versies staan in de tabel. De bouwdatum staat niet in het bestand.
+Die wordt bij het bouwen toegevoegd.
 
 `commit` en `build.sha` kunnen verschillen. Een wijziging die de site niet raakt, levert geen
 nieuwe build op. De build is daardoor soms ouder dan de nieuwste commit.

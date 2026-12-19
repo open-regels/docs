@@ -31,8 +31,10 @@ Each application has an entry in `apps`:
 | `repo_url` | The repository on GitHub |
 | `site_url` | The address of the site on that environment |
 
-`last_patch` says when these pages last changed (`date`), what kind of change it was
-(`kind`) and what it covered (`summary`). The last two are in both languages. The build date is not in the file: the build adds it.
+`last_patch` says when these pages last changed (`date`) and what changed (`summary`). The summary is
+in both languages, and the home page shows it after `Last change`. It has no date and no version of
+an application: the box already shows the build date in its title and the versions in its table. The
+build date is not in the file: the build adds it.
 
 `commit` and `build.sha` can differ. An application is not built again for a change that
 does not affect the site, so the build is sometimes older than the newest commit.

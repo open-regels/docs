@@ -3,7 +3,7 @@
 {%- set language = config.theme.language -%}
 <div class="admonition info or-doc-status">
   <p class="admonition-title">{{ labels.built_on | e }} {{ config.extra.docs_built }}</p>
-  <p><strong>{{ labels.last_patch | e }}</strong> ({{ patch.date }}, {{ patch.kind[language] | e }}): {{ patch.summary[language] | e }}</p>
+  <p><strong>{{ labels.last_patch | e }}</strong>: {{ patch.summary[language] | e }}</p>
   {% if config.extra.apps %}
   <p>{{ labels.status_intro | e }}</p>
   <table>

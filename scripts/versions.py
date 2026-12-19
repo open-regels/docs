@@ -42,7 +42,6 @@ _is_url = _matches(r"https://[^\s\"'<>]+")
 # Each table: field -> (check, what it must be). Anything else is an error.
 _LAST_PATCH = {
     "date": (_is_date, "a date, YYYY-MM-DD"),
-    "kind": (lambda value: isinstance(value, dict), "a text per language"),
     "summary": (lambda value: isinstance(value, dict), "a text per language"),
 }
 _PER_LANGUAGE = {"en": (_is_text, "text"), "nl": (_is_text, "text")}
@@ -97,8 +96,7 @@ def load_versions(path: Path) -> dict:
         "the record",
     )
     _check(record["last_patch"], _LAST_PATCH, "last_patch")
-    for key in ("kind", "summary"):
-        _check(record["last_patch"][key], _PER_LANGUAGE, "last_patch", prefix=f"{key}.")
+    _check(record["last_patch"]["summary"], _PER_LANGUAGE, "last_patch", prefix="summary.")
 
     seen = set()
     for number, app in enumerate(record["apps"], start=1):
