@@ -59,10 +59,12 @@ payer itself.
    an estimate and how the amount is made up.
 3. Press `Bekijk berekening` for the explanation. `Gebruikte gegevens en regels` shows every value
    and rule.
+4. Do you want to see what other rules would do? Press `Versies van de rekenregels`, and then
+   `Vergelijk met de huidige versie`. With the made-up version 2026.1 the forecast is € 10.150,49.
 
 ## 5. Compare and decide
 
-1. Press `Vergelijk wat u kunt doen`.
+1. Go back to `Uw belastingprognose` with `Vorige stap`, and press `Vergelijk wat u kunt doen`.
 2. With the credit at the SVB only, € 519,88 more is withheld per month from September, and
    € 8.555,97 is left to pay.
 3. Choose another payer and press `Bereken opnieuw` to see the difference.
@@ -74,7 +76,7 @@ To start again, press `Opnieuw beginnen` in the yellow band.
 
 | You see | What to do |
 | --- | --- |
-| `De berekening is nu niet beschikbaar` | The rule engine does not answer. Wait a few minutes and press `Probeer opnieuw` |
+| `De berekening is nu niet beschikbaar` | The rule engine does not answer, or the published version of the rules cannot be read. Wait a few minutes and press `Probeer opnieuw` |
 | `Deze uitleg is nu niet beschikbaar.` | The same cause, on steps 1 and 3. You can go on |
 | `Geen verbinding` | Check your internet connection |
 | What you entered is gone | The server has restarted. Add the annuity again |

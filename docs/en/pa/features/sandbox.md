@@ -15,6 +15,7 @@ The yellow band at the top of every page belongs to the sandbox, not to the app.
 | The login | There is none |
 | The calculation | Real: the rules run on a rule engine, Operaton |
 | The 2026 figures | Taken from publications of the Belastingdienst and the design, but not yet confirmed |
+| Version 2026.1 of the rules | Invented, to show [how two versions compare](explanation.md#the-versions-of-the-rules). PA uses it only for that comparison |
 | The feedback form (acceptance only) | Real: what you send is stored |
 
 ## The example situations

@@ -18,6 +18,7 @@ app: pa
 | `/prognose` | Prognose | 5 |
 | `/uitleg` | Uitleg | 6 |
 | `/uitleg/gegevens-en-regels` | De gegevens en de regels | 6 |
+| `/uitleg/regelversies` | De versies van de regels. `?vergelijk=` is de versie waarmee u vergelijkt | 6 |
 | `/scenarios` | Mogelijkheden naast elkaar. `?instantie=` is de gekozen instantie voor mogelijkheid B | 7 |
 | `/volgende-stap` | Wat iemand nu kan doen | 8 |
 | `/account` | `Mijn account`: wat de proefomgeving is en wat die bewaart | – |
@@ -30,6 +31,7 @@ Lokaal komen ze uit `.env.local`, op de sites uit de instellingen van de Static 
 | --- | --- | --- |
 | `OPERATON_BASE_URL` | `http://localhost:8081/engine-rest` | Het adres van de rekenkern |
 | `OPERATON_USER`, `OPERATON_PASSWORD` | `demo`, `demo` | De login, alleen voor een rekenkern op uw eigen computer. Een andere krijgt geen login |
+| `REGELVERSIES_SPARQL_URL` | geen | Het `https`-adres waar de gepubliceerde versies van de regels staan. Zonder dit adres is er geen prognose, behalve met een lokale rekenkern. Die gebruikt het niet |
 | `PA_SCENARIOS` | lokaal `on` | Met `on` kiest `X-PA-Scenario` een voorbeeldsituatie |
 | `PA_OMGEVING` | lokaal `lokaal` | `acc` of `lokaal` zet de operaties voor feedback aan. Bij iets anders, ook bij niets, staan ze uit |
 | `ALTCHA_HMAC_KEY` | lokaal een ontwikkelsleutel | Ondertekent de puzzel in het feedbackformulier. Geheim |

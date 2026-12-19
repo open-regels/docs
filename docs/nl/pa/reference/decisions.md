@@ -8,6 +8,9 @@ De regels staan in `dmn/pa_prognose_2026.dmn`: achttien beslissingen, allemaal g
 F01 tot en met F12 komen uit het functioneel ontwerp. In de app staan ze onder
 `Gebruikte gegevens en regels`.
 
+Samen hebben de regels een versienummer, nu `2026.2`. Dat is de version tag van `pa_prognose_2026`.
+[Een nieuwe versie](../developer/decisions.md) geldt zodra die is gepubliceerd.
+
 ## De regels
 
 | Regel | Beslissing | Wat die doet | Wettelijke grondslag, zoals de app die toont |

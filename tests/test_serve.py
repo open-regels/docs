@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import tempfile
 import threading
@@ -5,7 +7,9 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
+from scripts import build, serve
 from scripts.serve import Preview, snapshot
 
 
@@ -95,6 +99,26 @@ class Snapshot(unittest.TestCase):
                     (root / name).parent.mkdir(parents=True, exist_ok=True)
                     (root / name).write_text("changed", encoding="utf-8")
                     self.assertNotEqual(snapshot(root), before)
+
+
+class WithoutZensical(unittest.TestCase):
+    """Outside the virtual environment: say so, instead of a failed build."""
+
+    def test_both_scripts_stop_and_name_the_way_out(self):
+        for script in (build, serve):
+            out = io.StringIO()
+            out.reconfigure = lambda **_: None
+            with (
+                self.subTest(script=script.__name__),
+                mock.patch("scripts.build.find_spec", return_value=None),
+                mock.patch("sys.argv", ["script"]),
+                mock.patch.object(script, "build") as started,
+                contextlib.redirect_stdout(out),
+            ):
+                self.assertEqual(script.main(), 1)
+                started.assert_not_called()
+            self.assertIn("source venv/Scripts/activate", out.getvalue())
+            self.assertIn("pip install -r requirements.txt", out.getvalue())
 
 
 if __name__ == "__main__":

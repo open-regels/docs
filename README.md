@@ -3,8 +3,9 @@
 The documentation site for the applications in the
 [`open-regels`](https://github.com/open-regels) organisation, in English and Dutch, built
 with [Zensical](https://zensical.org/). It records, per application, which deployed release
-its pages describe. The first two applications will be
-[PA](https://github.com/open-regels/pa) and [LVG](https://github.com/open-regels/lvg).
+its pages describe. The pages about
+[PA](https://github.com/open-regels/pa) are here; those about
+[LVG](https://github.com/open-regels/lvg) are still to be written.
 
 The site is also the pilot for moving the IOU architecture site from MkDocs to Zensical
 ([iou-architectuur#129](https://github.com/sgort/iou-architectuur/issues/129)).

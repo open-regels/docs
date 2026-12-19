@@ -7,7 +7,7 @@ app: pa
 This is what people sent through [the feedback form](guides/feedback.md) on the acceptance site.
 Open a card to read more.
 
-**14 messages, all open** · updated on 18 December 2026
+**14 messages, all open** · updated on 19 December 2026
 
 The list holds a short summary of each message, not the original text, and it does not say who sent
 it. "Open" means that the team has not closed the message yet, not that it will do what was asked.

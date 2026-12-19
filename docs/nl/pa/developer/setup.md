@@ -27,6 +27,10 @@ npm run dev
 De app staat op `http://localhost:5173` en de API op `http://localhost:5173/api/v1/`. Eén opdracht start
 ze allebei. Start opnieuw na een wijziging in `api/`.
 
+Een lokale rekenkern volgt geen publicatie. De API zoekt daar naar de versie die in
+`api/src/regels/opgenomen.js` staat. Haalt u nieuwe code op waarin de regels een nieuwe versie hebben,
+draai dan `deploy-dmn-local.sh` opnieuw. Anders krijgt u geen prognose.
+
 ## Instellingen
 
 Alles heeft een standaardwaarde die past bij de opzet hierboven. Wilt u iets anders, zet het dan in

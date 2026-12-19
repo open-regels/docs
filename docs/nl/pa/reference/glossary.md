@@ -23,6 +23,7 @@ Deze begrippen komt u het vaakst tegen in de app, de API en de beslissingen.
 | **Loonheffingskorting** | De heffingskortingen zoals een instantie ze elke maand toepast. Dat mag maar bij één instantie tegelijk |
 | **Ouderenkorting** | Korting voor mensen die de AOW-leeftijd hebben |
 | **Peildatum** | Tot en met deze datum kloppen de gegevens |
+| **Rekenregels** | De regels en cijfers waarmee PA rekent. Elke versie heeft een nummer, zoals 2026.2 |
 | **Schijf** | Een deel van het inkomen met een eigen belastingtarief |
 | **SVB** | De Sociale Verzekeringsbank, die de AOW betaalt |
 | **Termijn** | Een deel van een bedrag dat in stukken wordt betaald |

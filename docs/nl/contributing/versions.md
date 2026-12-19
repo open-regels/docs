@@ -39,6 +39,10 @@ bij het bouwen toegevoegd.
 `commit` en `build.sha` kunnen verschillen. Een wijziging die de site niet raakt, levert geen
 nieuwe build op. De build is daardoor soms ouder dan de nieuwste commit.
 
+Na een release toont `python scripts/release_evidence.py pa` de nieuwe gegevens. Daarvoor moet u bij
+`gh` en `glab` zijn ingelogd. Het script verandert `environment` niet, want de eigenaar bepaalt welke
+site de pagina's beschrijven.
+
 ## De release op een pagina tonen
 
 Zet de `id` van de applicatie bovenaan het bestand:
