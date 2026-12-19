@@ -42,6 +42,8 @@ The first run is PA 2026.12.1. This replaces the non-goal "No sync skill yet" in
 3. **Plan**: every affected page and picture, with evidence. Then stop for approval.
 4. **Apply**: both languages, the record, the feedback list, the pictures.
 5. **Verify and report**: the tests, the build, and a check of each changed claim.
+6. **Bring it to the live site**: preview approved, pull request into `acc`, merge, housekeeping,
+   pull request into `main`, merge, and a check of the live pages.
 
 ## Decisions
 
@@ -52,6 +54,8 @@ The first run is PA 2026.12.1. This replaces the non-goal "No sync skill yet" in
   `Feedback` in the application's GitLab project (owner, 19 December 2026). Closed items leave
   the list. An item that was already there keeps its summary. The page stays static: the site
   build does not contact GitLab.
+- **The way to `main`** is part of the run (owner, 19 December 2026). The skill opens both pull
+  requests and does the housekeeping. The owner approves the commit and the previews, and merges.
 - **Findings** in an application's own repository become issues there in every run (owner,
   19 December 2026). The drafts are part of the plan, so approving the plan approves them. A security
   problem goes to the owner only. *(The last two: builder's call.)*
