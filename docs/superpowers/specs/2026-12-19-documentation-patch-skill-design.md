@@ -52,6 +52,9 @@ The first run is PA 2026.12.1. This replaces the non-goal "No sync skill yet" in
   `Feedback` in the application's GitLab project (owner, 19 December 2026). Closed items leave
   the list. An item that was already there keeps its summary. The page stays static: the site
   build does not contact GitLab.
+- **Findings** in an application's own repository become issues there in every run (owner,
+  19 December 2026). The drafts are part of the plan, so approving the plan approves them. A security
+  problem goes to the owner only. *(The last two: builder's call.)*
 - The baseline of the cross-cutting half is the last commit that changed
   `docs/data/versions.json`. No separate stamp is needed. *(Builder's call.)*
 - The script is in `scripts/`, not in the skill's folder, so that the pipeline runs its tests.
