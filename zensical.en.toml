@@ -41,6 +41,37 @@ nav = [
     ] },
     { "Feedback on PA" = "pa/feedback.md" },
   ] },
+  { "LVG" = [
+    "lvg/index.md",
+    { "Features" = [
+      "lvg/features/index.md",
+      { "Your properties" = "lvg/features/properties.md" },
+      { "Roof insulation advice" = "lvg/features/insulation.md" },
+      { "Consent for a contractor" = "lvg/features/consent.md" },
+      { "Toestemmingen" = "lvg/features/consents.md" },
+      { "The test environment" = "lvg/features/sandbox.md" },
+    ] },
+    { "User Guides" = [
+      { "Get advice and give consent" = "lvg/guides/insulation.md" },
+      { "View and withdraw a consent" = "lvg/guides/consents.md" },
+      { "Try other situations" = "lvg/guides/situations.md" },
+      { "Send feedback" = "lvg/guides/feedback.md" },
+    ] },
+    { "Developer Docs" = [
+      "lvg/developer/index.md",
+      { "Run LVG locally" = "lvg/developer/setup.md" },
+      { "Testing" = "lvg/developer/testing.md" },
+      { "Change the decision" = "lvg/developer/decision.md" },
+      { "Deployment and security" = "lvg/developer/deployment.md" },
+    ] },
+    { "Reference" = [
+      { "API" = "lvg/reference/api.md" },
+      { "The decision" = "lvg/reference/decision.md" },
+      { "Pages and settings" = "lvg/reference/configuration.md" },
+      { "Dutch terms" = "lvg/reference/glossary.md" },
+    ] },
+    { "Feedback on LVG" = "lvg/feedback.md" },
+  ] },
   { "Cross-cutting" = [
     { "Contributing to this site" = [
       "contributing/index.md",

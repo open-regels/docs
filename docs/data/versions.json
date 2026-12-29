@@ -1,9 +1,9 @@
 {
   "last_patch": {
-    "date": "2026-12-19",
+    "date": "2026-12-29",
     "summary": {
-      "en": "The published versions of the rules, comparing a forecast with another version, and API 1.6.0.",
-      "nl": "De gepubliceerde versies van de rekenregels, een prognose vergelijken met een andere versie, en API 1.6.0."
+      "en": "The first pages about LVG: features, user guides, developer docs and reference.",
+      "nl": "De eerste pagina's over LVG: functies, handleidingen, documentatie voor ontwikkelaars en naslag."
     }
   },
   "apps": [
@@ -22,6 +22,22 @@
       },
       "repo_url": "https://github.com/open-regels/pa",
       "site_url": "https://acc.pa.open-regels.nl"
+    },
+    {
+      "id": "lvg",
+      "name": "LVG",
+      "icon": "🏠",
+      "version": "2026.12.1",
+      "environment": "acc",
+      "commit": "d8f5cea9dbe4d79dfde0d9388888d62f91419754",
+      "commit_date": "2026-12-29",
+      "build": {
+        "sha": "d8f5cea9dbe4d79dfde0d9388888d62f91419754",
+        "run": 117,
+        "run_url": "https://github.com/open-regels/lvg/actions/runs/52516741245"
+      },
+      "repo_url": "https://github.com/open-regels/lvg",
+      "site_url": "https://acc.lvg.open-regels.nl"
     }
   ]
 }

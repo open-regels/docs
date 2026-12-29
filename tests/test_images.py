@@ -100,7 +100,18 @@ class LoadShots(ImageCase):
 
     def test_unknown_field(self):
         self.record["pa"]["site"] = "https://example.org"
-        self.rejected("pa: needs exactly date, build, shots")
+        self.rejected("pa: needs date, build, shots, and may have width")
+
+    def test_a_width_of_the_window(self):
+        self.record["pa"]["width"] = 1280
+        self.write("docs/data/screenshots.json", json.dumps(self.record))
+        self.assertEqual(load_shots(self.root)["pa"]["width"], 1280)
+
+    def test_a_width_that_is_no_window(self):
+        for width in ("1280", 200, 3000, True):
+            with self.subTest(width=width):
+                self.record["pa"]["width"] = width
+                self.rejected("pa: width is a number of pixels from 375 to 1920")
 
     def test_same_file_twice(self):
         self.record["pa"]["shots"].append(self.shot)

@@ -1,4 +1,51 @@
 {
+  "lvg": {
+    "date": "2026-12-29",
+    "build": "v2026.12.1 · build d8f5cea · #117",
+    "width": 1280,
+    "shots": [
+      {
+        "file": "lvg/woning.png",
+        "steps": [
+          ["open", "/nl/wonen/koopwoningen/w-7f3a"],
+          ["see", "Basisregistratie Adressen en Gebouwen (BAG)"]
+        ]
+      },
+      {
+        "file": "lvg/energielabel-verlopen.png",
+        "steps": [
+          ["open", "/nl/wonen"],
+          ["scenario", "Drie woningen"],
+          ["see", "Uw gebouwen:"],
+          ["open", "/nl/wonen/koopwoningen/w-b04e/energielabel"],
+          ["see", "Dit energielabel is niet meer geldig."]
+        ]
+      },
+      {
+        "file": "lvg/dakisolatie.png",
+        "steps": [
+          ["open", "/nl/wonen/koopwoningen/w-7f3a/energielabel/dakisolatie"],
+          ["see", "Wij adviseren isolatie tot R 8,0."]
+        ]
+      },
+      {
+        "file": "lvg/toestemming.png",
+        "steps": [
+          ["open", "/nl/wonen/koopwoningen/w-7f3a/energielabel/dakisolatie/aannemer"],
+          ["choose", "EcoTherm Isolatie"],
+          ["click", "Volgende"],
+          ["see", "Welke gegevens mag EcoTherm Isolatie opvragen?"]
+        ]
+      },
+      {
+        "file": "lvg/toestemmingen.png",
+        "steps": [
+          ["open", "/nl/toestemmingen"],
+          ["see", "Download overzicht (CSV)"]
+        ]
+      }
+    ]
+  },
   "pa": {
     "date": "2026-12-19",
     "build": "v2026.12.1 · build a2f3af8 · #68",

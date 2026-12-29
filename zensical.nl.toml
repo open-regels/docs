@@ -41,6 +41,37 @@ nav = [
     ] },
     { "Feedback op PA" = "pa/feedback.md" },
   ] },
+  { "LVG" = [
+    "lvg/index.md",
+    { "Functies" = [
+      "lvg/features/index.md",
+      { "Uw woningen" = "lvg/features/properties.md" },
+      { "Advies over dakisolatie" = "lvg/features/insulation.md" },
+      { "Toestemming voor een aannemer" = "lvg/features/consent.md" },
+      { "Toestemmingen" = "lvg/features/consents.md" },
+      { "De proefomgeving" = "lvg/features/sandbox.md" },
+    ] },
+    { "Handleidingen" = [
+      { "Advies krijgen en toestemming geven" = "lvg/guides/insulation.md" },
+      { "Een toestemming bekijken en intrekken" = "lvg/guides/consents.md" },
+      { "Andere situaties bekijken" = "lvg/guides/situations.md" },
+      { "Feedback geven" = "lvg/guides/feedback.md" },
+    ] },
+    { "Voor ontwikkelaars" = [
+      "lvg/developer/index.md",
+      { "LVG lokaal draaien" = "lvg/developer/setup.md" },
+      { "Testen" = "lvg/developer/testing.md" },
+      { "De beslissing wijzigen" = "lvg/developer/decision.md" },
+      { "Deployment en beveiliging" = "lvg/developer/deployment.md" },
+    ] },
+    { "Naslag" = [
+      { "API" = "lvg/reference/api.md" },
+      { "De beslissing" = "lvg/reference/decision.md" },
+      { "Pagina's en instellingen" = "lvg/reference/configuration.md" },
+      { "Begrippen" = "lvg/reference/glossary.md" },
+    ] },
+    { "Feedback op LVG" = "lvg/feedback.md" },
+  ] },
   { "Overkoepelend" = [
     { "Bijdragen aan deze site" = [
       "contributing/index.md",
