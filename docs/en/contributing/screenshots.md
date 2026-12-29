@@ -47,6 +47,9 @@ Add an entry to the list, with a file name and the steps of a visitor:
 | `["click", "text"]` | Presses a button or a link |
 | `["see", "text"]` | Waits until the text is on the page. Always the last step |
 
+The window is 900 pixels wide. When a page of an application does not fit in it, give that
+application its own `"width"` next to its `"shots"`, such as `1280`, from 375 to 1920.
+
 Use example values only. Show the picture on the same page in both languages, and describe in words
 what matters in it:
 

@@ -24,7 +24,7 @@ RECORD = "docs/data/versions.json"
 BRANCHES = {"acc": "acc", "stable": "main"}
 GITLAB = "git.open-regels.nl"
 # The GitLab project that receives the feedback of an application.
-FEEDBACK = {"pa": "showcases/pa"}
+FEEDBACK = {"lvg": "showcases/lvg", "pa": "showcases/pa"}
 # Lockfiles and SBOMs change in every release and say nothing about the application.
 NOISE = [":!docs/superpowers", ":!*package-lock.json", ":!*docs/sbom/*"]
 

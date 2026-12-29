@@ -48,6 +48,14 @@ class ProjectCopy:
             assert before != after, f"no nav found in {config}"
             self.write(config, after)
 
+    def only_apps(self, *keep):
+        """Pages of any other application lose their `app`, as a record without it requires."""
+        for path in (self.root / "docs").glob("*/**/*.md"):
+            text = path.read_text(encoding="utf-8")
+            found = re.match(r"---\napp: (\w+)\n---\n", text)
+            if found and found.group(1) not in keep:
+                path.write_text(text[found.end() :], encoding="utf-8")
+
     def build(self, versions=COMMITTED):
         """The exit code and everything the build printed."""
         out = io.StringIO()
@@ -169,6 +177,7 @@ class SiteWithAnApp(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.project = ProjectCopy(cls)
+        cls.project.only_apps("pa")
         cls.project.add_page("pa-probe.md", "---\napp: pa\n---\n\n# Probe\n")
         cls.code, cls.output = cls.project.build(FIXTURE)
 
@@ -230,6 +239,7 @@ class SiteWithAnApp(unittest.TestCase):
 
     def test_stable_app_without_a_build(self):
         project = ProjectCopy(self)
+        project.only_apps("pa")
         project.add_page("pa-probe.md", "---\napp: pa\n---\n\n# Probe\n")
         record = json.loads(FIXTURE.read_text(encoding="utf-8"))
         record["apps"][0]["environment"] = "stable"
@@ -246,9 +256,7 @@ class SiteWithAnApp(unittest.TestCase):
 class SiteWithoutApps(unittest.TestCase):
     def test_status_table_without_apps(self):
         project = ProjectCopy(self)
-        for path in (project.root / "docs").glob("*/pa/**/*.md"):
-            text = path.read_text(encoding="utf-8")
-            path.write_text(text.replace("---\napp: pa\n---\n", ""), encoding="utf-8")
+        project.only_apps()
         record = json.loads(COMMITTED.read_text(encoding="utf-8"))
         record["apps"] = []
         project.write("empty.json", json.dumps(record))

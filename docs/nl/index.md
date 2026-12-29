@@ -11,8 +11,9 @@ taalknop bovenaan gaat u naar dezelfde pagina in de andere taal.
 
 ## De applicaties
 
-We beginnen met twee applicaties. [De pagina's over PA](pa/index.md) zijn er. Die over LVG
-moeten nog worden geschreven. Tot die tijd kunt u terecht op de sites en in de repository van LVG.
+We beginnen met twee applicaties: [PA](pa/index.md) en [LVG](lvg/index.md). Elk heeft een eigen
+tabblad, met de functies, handleidingen, documentatie voor ontwikkelaars, naslag en het overzicht
+van feedback.
 
 | Applicatie | Wat het is | Sites | Repository |
 | --- | --- | --- | --- |

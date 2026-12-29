@@ -23,8 +23,11 @@ sys.path.insert(0, str(ROOT))
 from scripts.images import IMAGES, MANIFEST, ImagesError, load_shots  # noqa: E402
 from scripts.versions import VersionsError, load_versions  # noqa: E402
 
+# The window. An application whose pages do not fit in it sets its own width in the list.
 VIEWPORT = {"width": 900, "height": 900}
 TIMEOUT_MS = 20_000
+# The build line in the band: a paragraph in PA, a span next to the scenario switch in LVG.
+BUILD_LINE = re.compile(r"build [0-9a-f]{7} · #\d+")
 
 
 class CaptureError(Exception):
@@ -46,7 +49,7 @@ def _step(page, site: str, step: list) -> None:
     if verb == "open":
         page.goto(site + values[0])
     elif verb == "scenario":
-        page.get_by_role("combobox", name="Scenario:").select_option(label=values[0])
+        page.get_by_role("combobox", name="Scenario").select_option(label=values[0])
     elif verb == "fill":
         content.get_by_label(values[0], exact=True).fill(values[1])
     elif verb == "choose":
@@ -58,12 +61,13 @@ def _step(page, site: str, step: list) -> None:
         content.get_by_text(values[0]).first.wait_for(state="visible")
 
 
-def _picture(browser, site: str, shot: dict, expected: str, timeout: int) -> tuple[bytes, str]:
+def _picture(browser, site: str, shot: dict, expected: str, timeout: int,
+             width: int) -> tuple[bytes, str]:
     """One picture and the build line of the site. A context of its own is a visitor of its own."""
     from playwright.sync_api import Error
 
     context = browser.new_context(
-        viewport=VIEWPORT, device_scale_factor=2, locale="nl-NL", reduced_motion="reduce"
+        viewport={**VIEWPORT, "width": width}, device_scale_factor=2, locale="nl-NL", reduced_motion="reduce"
     )
     try:
         context.set_default_timeout(timeout)
@@ -75,7 +79,7 @@ def _picture(browser, site: str, shot: dict, expected: str, timeout: int) -> tup
             except Error as error:
                 reason = str(error).splitlines()[0]
                 raise CaptureError(f"{shot['file']}: {step} did not work: {reason}") from error
-        line = page.locator("aside p", has_text="build").first
+        line = page.locator("aside").get_by_text(BUILD_LINE).first
         build = " ".join(line.inner_text().split())
         if expected not in build:
             raise CaptureError(
@@ -115,7 +119,8 @@ def capture(root: Path, app: str, versions: dict, today: str,
         browser = playwright.chromium.launch()
         for shot in record[app]["shots"]:
             pictures[shot["file"]], build = _picture(
-                browser, entry["site_url"], shot, expected, timeout
+                browser, entry["site_url"], shot, expected, timeout,
+                record[app].get("width", VIEWPORT["width"]),
             )
         browser.close()
     if dry_run:
