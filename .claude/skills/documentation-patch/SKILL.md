@@ -1,6 +1,6 @@
 ---
 name: documentation-patch
-description: Use when the pages on docs.open-regels.nl have to catch up with an application (PA, later LVG) after a release or promotion, when the contributing pages, the home page or the list of feedback are out of date, or when the user invokes /documentation-patch.
+description: Use when the pages on docs.open-regels.nl have to catch up with an application (PA, LVG) after a release or promotion, when the contributing pages, the home page or the list of feedback are out of date, or when the user invokes /documentation-patch.
 ---
 
 # Documentation patch

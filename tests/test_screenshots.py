@@ -30,13 +30,14 @@ class Capture(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.posts = posts = []
+        self.html = html = [PAGE]
 
         class Handler(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.end_headers()
-                self.wfile.write(PAGE.encode())
+                self.wfile.write(html[0].encode())
 
             def do_POST(self):
                 posts.append(self.path)
@@ -53,10 +54,12 @@ class Capture(unittest.TestCase):
         self.site = f"http://127.0.0.1:{server.server_port}"
         self.image = self.root / "docs/images/pa/a.png"
 
-    def run_capture(self, steps, build_sha="009c1192ab", **options):
+    def run_capture(self, steps, build_sha="009c1192ab", width=None, **options):
         versions = {"apps": [{"id": "pa", "site_url": self.site, "build": {"sha": build_sha, "run": 39}}]}
         shots = {"pa": {"date": "2026-01-01", "build": "old",
                         "shots": [{"file": "pa/a.png", "steps": steps}]}}
+        if width:
+            shots["pa"]["width"] = width
         (self.root / "docs/data").mkdir(parents=True, exist_ok=True)
         self.manifest = self.root / "docs/data/screenshots.json"
         self.manifest.write_text(json.dumps(shots), encoding="utf-8")
@@ -67,6 +70,26 @@ class Capture(unittest.TestCase):
         self.assertEqual(self.image.read_bytes()[:4], b"\x89PNG")
         record = json.loads(self.manifest.read_text(encoding="utf-8"))["pa"]
         self.assertEqual((record["date"], record["build"]), ("2026-12-18", "v1 · build 009c119 · #39"))
+
+    def test_the_window_is_900_pixels_unless_the_list_says_otherwise(self):
+        """A page that does not fit in 900 pixels gets a wider window, for its application only."""
+        for width, pixels in ((None, 900), (1280, 1280)):
+            with self.subTest(width=width):
+                self.run_capture([["open", "/"], ["see", "Welkom"]], width=width)
+                png = self.image.read_bytes()
+                # The width of the picture is in its header, at twice the size of the window.
+                self.assertEqual(int.from_bytes(png[16:20], "big"), 2 * (pixels - 16))
+
+    def test_a_build_line_in_a_span_of_the_band(self):
+        """As in LVG: the band holds a paragraph, the switch, and the build line in spans."""
+        self.html[0] = PAGE.replace(
+            "<aside><p>v1 · build 009c119 · #39</p>",
+            '<aside><p>Nagebootst kader. Geen onderdeel van de oplevering.</p>'
+            '<span><a href="/">acc.example</a> · <span title="009c1192ab">v1 · build 009c119 · #39</span></span>',
+        ).replace("<label>Scenario: <select", "<label>Scenario <select")
+        self.run_capture([["open", "/"], ["scenario", "Twee"], ["see", "Keuze Twee"]])
+        record = json.loads(self.manifest.read_text(encoding="utf-8"))["pa"]
+        self.assertEqual(record["build"], "v1 · build 009c119 · #39")
 
     def test_the_list_keeps_each_step_on_one_line(self):
         self.run_capture([["open", "/"], ["scenario", "Twee"], ["see", "Keuze Twee"]])

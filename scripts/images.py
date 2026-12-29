@@ -52,8 +52,13 @@ def load_shots(root: Path) -> dict:
         raise ImagesError(f"cannot be read: {error}") from error
     seen: set[str] = set()
     for app, entry in record.items():
-        if not isinstance(entry, dict) or set(entry) != {"date", "build", "shots"}:
-            raise ImagesError(f"{app}: needs exactly date, build, shots")
+        if not isinstance(entry, dict) or not {"date", "build", "shots"} <= set(entry) <= {
+            "date", "build", "shots", "width"
+        }:
+            raise ImagesError(f"{app}: needs date, build, shots, and may have width")
+        width = entry.get("width", 900)
+        if type(width) is not int or not 375 <= width <= 1920:
+            raise ImagesError(f"{app}: width is a number of pixels from 375 to 1920")
         for shot in entry["shots"]:
             _check_shot(app, shot, seen)
     return record

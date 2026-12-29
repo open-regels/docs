@@ -47,6 +47,9 @@ Zet een bestandsnaam in de lijst, met de stappen die een bezoeker zou doen:
 | `["click", "tekst"]` | Drukt op een knop of link |
 | `["see", "tekst"]` | Wacht tot de tekst op de pagina staat. Altijd de laatste stap |
 
+Het venster is 900 pixels breed. Past een pagina van een applicatie daar niet in, geef die
+applicatie dan een eigen `"width"` naast haar `"shots"`, zoals `1280`, van 375 tot 1920.
+
 Gebruik alleen voorbeeldwaarden. Toon de afbeelding in beide talen op dezelfde pagina, en beschrijf in
 woorden wat er belangrijk aan is:
 
